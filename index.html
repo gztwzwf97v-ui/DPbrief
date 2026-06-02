@@ -1,0 +1,1193 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wide Sargasso Sea — A Document for Cinematography</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=JetBrains+Mono:wght@300;400;500&display=swap');
+
+:root{
+  --ink:#0A0907;
+  --shadow:#14110D;
+  --page:#E6DCC8;
+  --silver:#A8A096;
+  --bone:#DDD0B8;
+  --cream:#F0E5D0;
+  --ghost:#BFB39A;
+  --ash:#8E8474;
+  --amber:#B85E22;
+  --umber:#5C2A18;
+  --thermal:#2A4E5C;
+  --crimson:#7A1818;
+  --gilt:#B89540;
+  --moss:#5C6645;
+  --linen:#D8C9A8;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{font-size:16px;scroll-behavior:smooth;}
+
+body{
+  background-color:var(--ink);
+  color:var(--page);
+  font-family:'Spectral',Georgia,serif;
+  font-weight:400;
+  line-height:1.82;
+  overflow-x:hidden;
+}
+
+body::after{
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;
+  z-index:9999;
+  mix-blend-mode:overlay;
+}
+
+.lens-mark{
+  position:fixed;
+  top:0;left:0;right:0;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--thermal) 20%,var(--silver) 40%,var(--amber) 60%,var(--crimson) 80%,transparent);
+  z-index:100;
+  opacity:0.55;
+}
+
+.page{max-width:840px;margin:0 auto;padding:90px 44px 140px;}
+
+.masthead{
+  border-top:1px solid var(--amber);
+  padding-top:52px;
+  margin-bottom:72px;
+  animation:rise 1.2s ease both;
+}
+
+.date-line{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.6rem;
+  letter-spacing:0.18em;
+  color:var(--ash);
+  margin-bottom:28px;
+  text-transform:uppercase;
+}
+
+.stamp{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.6rem;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:var(--amber);
+  margin-bottom:34px;
+  display:flex;
+  gap:24px;
+  flex-wrap:wrap;
+}
+
+.doc-title{
+  font-size:clamp(2.4rem,5.5vw,4.4rem);
+  font-weight:400;
+  line-height:1.05;
+  letter-spacing:-0.01em;
+  color:var(--cream);
+}
+
+.doc-title em{font-style:italic;color:var(--bone);}
+
+.doc-meta{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.62rem;
+  letter-spacing:0.16em;
+  text-transform:uppercase;
+  color:var(--ash);
+  margin-top:26px;
+  line-height:1.85;
+}
+
+.rule-short{width:44px;height:1px;background:var(--amber);margin:36px 0;}
+
+.intro{margin-bottom:56px;animation:rise 1.1s 0.15s ease both;}
+.to-line{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.6rem;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--amber);
+  margin-bottom:22px;
+}
+.intro p{
+  font-size:1.18rem;
+  line-height:1.96;
+  color:var(--ghost);
+  max-width:680px;
+}
+.intro p+p{margin-top:1.15em;}
+.intro strong{font-weight:600;color:var(--cream);font-style:italic;}
+.intro em{font-style:italic;color:var(--linen);}
+
+.opening-principle{
+  margin:36px 0 0;
+  padding:22px 28px;
+  border-left:2px solid var(--amber);
+  background:rgba(184,94,34,0.04);
+}
+.opening-principle .label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.58rem;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:var(--amber);
+  margin-bottom:10px;
+}
+.opening-principle p{
+  font-size:1.05rem;
+  line-height:1.84;
+  color:var(--cream);
+  font-style:italic;
+}
+.opening-principle p strong{font-style:normal;color:var(--cream);}
+
+.premise{
+  border-left:3px solid var(--amber);
+  border-top:1px solid rgba(184,94,34,0.3);
+  border-bottom:1px solid rgba(184,94,34,0.3);
+  padding:34px 38px;
+  margin:0 0 56px;
+  background:rgba(184,94,34,0.05);
+  animation:rise 1.1s 0.25s ease both;
+}
+.premise .box-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.58rem;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:var(--amber);
+  margin-bottom:18px;
+}
+.premise p{
+  font-size:1.14rem;
+  line-height:1.92;
+  color:var(--cream);
+  font-style:italic;
+  max-width:660px;
+}
+.premise p+p{margin-top:1em;}
+.premise strong{font-weight:600;font-style:normal;color:var(--cream);}
+.premise em{font-style:italic;color:var(--linen);}
+
+.windward-orient{
+  margin-bottom:42px;
+  padding:28px 32px;
+  border:1px solid rgba(184,149,64,0.3);
+  border-left:2px solid var(--gilt);
+  background:rgba(184,149,64,0.03);
+  animation:rise 1.1s 0.27s ease both;
+}
+.windward-orient .box-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.58rem;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:var(--gilt);
+  margin-bottom:14px;
+}
+.windward-orient p{font-size:1.05rem;line-height:1.88;color:var(--ghost);}
+.windward-orient p+p{margin-top:0.9em;}
+.windward-orient strong{color:var(--cream);font-weight:600;}
+
+.barbados-note{
+  margin-bottom:72px;
+  padding:28px 32px;
+  border:1px solid rgba(92,42,24,0.4);
+  border-left:2px solid var(--umber);
+  background:rgba(92,42,24,0.06);
+  animation:rise 1.1s 0.29s ease both;
+}
+.barbados-note .box-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.58rem;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:var(--amber);
+  margin-bottom:14px;
+}
+.barbados-note p{font-size:1.05rem;line-height:1.88;color:var(--ghost);}
+.barbados-note p+p{margin-top:0.9em;}
+.barbados-note strong{color:var(--cream);font-weight:600;}
+
+.foundations{margin-bottom:80px;animation:rise 1.1s 0.3s ease both;}
+.foundations h3{
+  font-size:1.95rem;
+  font-weight:500;
+  color:var(--cream);
+  line-height:1.15;
+  margin-bottom:10px;
+}
+.foundations .h3-sub{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.6rem;
+  letter-spacing:0.14em;
+  color:var(--ash);
+  text-transform:uppercase;
+  margin-bottom:28px;
+  display:block;
+}
+.foundations h3 em{font-style:italic;color:var(--linen);font-weight:400;}
+.foundations p{font-size:1.06rem;line-height:1.9;color:var(--page);margin-bottom:1.1em;}
+.foundations strong{color:var(--cream);font-weight:600;}
+.foundations em{color:var(--linen);font-style:italic;}
+
+.foundations-note{
+  margin-top:30px;
+  padding:20px 26px;
+  border-left:2px solid var(--moss);
+  background:rgba(92,102,69,0.06);
+}
+.foundations-note p{
+  font-size:1rem;
+  line-height:1.84;
+  color:var(--ghost);
+  font-style:italic;
+  margin-bottom:0;
+}
+
+.universal-note{
+  margin:48px 0 80px;
+  padding:30px 34px;
+  border:1px solid rgba(184,94,34,0.25);
+  border-left:2px solid var(--amber);
+  background:rgba(20,17,13,0.5);
+  animation:rise 1.1s 0.32s ease both;
+}
+.universal-note .box-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.58rem;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:var(--amber);
+  margin-bottom:14px;
+}
+.universal-note p{font-size:1.05rem;line-height:1.88;color:var(--ghost);margin-bottom:1em;}
+.universal-note p:last-child{margin-bottom:0;}
+.universal-note strong{color:var(--cream);font-weight:600;}
+.universal-note em{color:var(--linen);font-style:italic;}
+
+.divider{
+  display:flex;
+  align-items:center;
+  gap:24px;
+  margin:88px 0 56px;
+}
+.divider::before,.divider::after{
+  content:'';
+  flex:1;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--silver),transparent);
+  opacity:0.5;
+}
+.divider-mark{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.62rem;
+  letter-spacing:0.28em;
+  text-transform:uppercase;
+  color:var(--ash);
+}
+
+.section{margin-bottom:88px;animation:rise 1.1s ease both;}
+.section-header{margin-bottom:32px;}
+.section-number{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.62rem;
+  letter-spacing:0.22em;
+  color:var(--amber);
+  display:block;
+  margin-bottom:14px;
+}
+.section-title{
+  font-size:1.85rem;
+  font-weight:500;
+  color:var(--cream);
+  line-height:1.18;
+  margin-bottom:10px;
+  letter-spacing:-0.005em;
+}
+.section-title em{font-style:italic;color:var(--linen);font-weight:400;}
+.section-sub{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.6rem;
+  letter-spacing:0.14em;
+  color:var(--ash);
+  text-transform:uppercase;
+  display:block;
+  margin-top:6px;
+}
+
+.section-body p{font-size:1.06rem;line-height:1.92;color:var(--page);margin-bottom:1.1em;}
+.section-body strong{color:var(--cream);font-weight:600;}
+.section-body em{color:var(--linen);font-style:italic;}
+
+.threads{list-style:none;margin:24px 0 8px 0;padding:0;}
+.threads li{
+  position:relative;
+  padding-left:22px;
+  margin-bottom:1em;
+  font-size:1.02rem;
+  line-height:1.85;
+  color:var(--page);
+}
+.threads li::before{
+  content:'';
+  position:absolute;
+  left:0;top:0.78em;
+  width:10px;
+  height:1px;
+  background:var(--amber);
+}
+.threads li strong{color:var(--cream);}
+.threads li em{color:var(--linen);font-style:italic;}
+
+.script-note{
+  margin:30px 0 0;
+  padding:22px 28px;
+  background:rgba(122,24,24,0.07);
+  border-left:2px solid var(--crimson);
+}
+.script-note p{
+  font-size:0.98rem;
+  line-height:1.84;
+  color:var(--ghost);
+  font-style:italic;
+  margin-bottom:0;
+}
+.script-note p strong{font-style:normal;color:var(--cream);font-weight:600;}
+
+.provocation-box{
+  margin:36px 0;
+  padding:30px 34px;
+  background:linear-gradient(135deg,rgba(184,94,34,0.06),rgba(42,78,92,0.06));
+  border:1px solid rgba(216,201,168,0.15);
+}
+.provocation-box .box-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.58rem;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:var(--amber);
+  margin-bottom:14px;
+}
+.provocation-box p{
+  font-size:1.04rem;
+  line-height:1.88;
+  color:var(--ghost);
+  margin-bottom:1em;
+}
+.provocation-box p:last-child{margin-bottom:0;}
+.provocation-box strong{color:var(--cream);font-weight:600;}
+.provocation-box em{color:var(--linen);font-style:italic;}
+
+.cross-pollination{
+  margin:28px 0;
+  padding:18px 24px;
+  border-left:1px dashed var(--silver);
+  background:rgba(168,160,150,0.04);
+}
+.cross-pollination .cp-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.55rem;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:var(--silver);
+  margin-bottom:10px;
+  display:block;
+}
+.cross-pollination p{
+  font-size:0.98rem;
+  line-height:1.82;
+  color:var(--ghost);
+  font-style:italic;
+  margin-bottom:0;
+}
+.cross-pollination strong{color:var(--cream);font-style:normal;font-weight:600;}
+
+.tributary-box{
+  margin:36px 0;
+  padding:30px 34px;
+  border:1px solid rgba(42,78,92,0.4);
+  border-left:2px solid var(--thermal);
+  background:rgba(42,78,92,0.06);
+}
+.tributary-box .box-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.58rem;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:var(--thermal);
+  margin-bottom:14px;
+}
+.tributary-box p{font-size:1.02rem;line-height:1.86;color:var(--ghost);margin-bottom:0.9em;}
+.tributary-box p:last-child{margin-bottom:0;}
+.tributary-box strong{color:var(--cream);font-weight:600;}
+.tributary-box em{color:var(--linen);font-style:italic;}
+
+.closing{margin-top:96px;padding-top:48px;border-top:1px solid var(--amber);}
+.closing p{
+  font-size:1.08rem;
+  line-height:1.94;
+  color:var(--ghost);
+  font-style:italic;
+  max-width:680px;
+  margin-bottom:1.1em;
+}
+.closing p strong{color:var(--cream);font-style:normal;font-weight:600;}
+.closing p em{color:var(--linen);}
+
+.sign{margin-top:64px;animation:rise 1.1s 0.4s ease both;}
+.sign .name{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.78rem;
+  letter-spacing:0.3em;
+  color:var(--cream);
+  text-transform:uppercase;
+  margin-bottom:8px;
+}
+.sign .date{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.6rem;
+  letter-spacing:0.22em;
+  color:var(--ash);
+  text-transform:uppercase;
+}
+
+.companion{
+  margin-top:96px;
+  padding:36px 38px;
+  border:1px solid rgba(184,149,64,0.25);
+  border-left:2px solid var(--gilt);
+  background:rgba(184,149,64,0.03);
+}
+.companion .box-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.58rem;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:var(--gilt);
+  margin-bottom:18px;
+}
+.companion p{font-size:0.98rem;line-height:1.84;color:var(--ghost);margin-bottom:0.7em;}
+.companion p:last-child{margin-bottom:0;}
+.companion ul{list-style:none;margin:0;padding:0;}
+.companion li{
+  padding:8px 0;
+  font-size:0.98rem;
+  color:var(--ghost);
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.72rem;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+}
+.companion li strong{color:var(--cream);}
+
+a{color:var(--gilt);text-decoration:none;border-bottom:1px solid rgba(184,149,64,0.4);transition:all 0.2s ease;}
+a:hover{color:var(--cream);border-bottom-color:var(--cream);}
+
+@keyframes rise{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+@media (max-width:680px){
+  .page{padding:60px 24px 100px;}
+  .section-title{font-size:1.55rem;}
+  .doc-title{font-size:2.4rem;}
+  .premise,.windward-orient,.barbados-note,.universal-note,.provocation-box,.tributary-box,.companion{padding:22px 24px;}
+}
+</style>
+</head>
+<body>
+<div class="lens-mark"></div>
+<div class="page">
+
+<header class="masthead">
+<p class="date-line">Tuesday 2nd June 2026</p>
+<div class="stamp"><span>An Orientation</span><span>BEDROCK</span><span>Confidential</span><span>Prep / Draft 3 / 2026</span></div>
+<h1 class="doc-title"><em>Wide Sargasso Sea</em></h1>
+<p class="doc-meta">Feature Film &nbsp;/&nbsp; In Prep<br>Written and Directed by Jenn Nkiru<br>An Orientation Document for Cinematography</p>
+<div class="rule-short"></div>
+</header>
+
+<div class="intro">
+<p class="to-line">For: Benoit Soler</p>
+<p>Welcome in. Benoit, this is not our first beginning. We have been making images together for the better part of a decade now. <em>Rebirth Is Necessary</em>. <em>Hub-Tones</em> and <em>Get Lit</em> with Kamasi. <em>Brown Skin Girl</em>. The body of work we have built between us has its own cinematographic style by now, a way of looking we have studied, considered and refined together over years. <strong>We have our own language already.</strong> What is exciting to me about this film is that it asks us to evolve that language further, into territory neither of us has yet been in. Hold this document as a setting-down of the philosophical bedrock from my side. The visual instincts we share do not need to be re-explained on these pages. They are the soil this is growing in. Beyond what is detailed here, we will keep gathering images together toward a shared lookbook. I am looking forward to building the look of this film with you.</p>
+<p>This document is a jumping-off point, not a brief. It is the beginning of a conversation, not the framing of an instruction. I am laying out the architecture of how I am thinking about the film at this moment so that when we sit down together in prep, we are starting from a shared place rather than building one from scratch.</p>
+<p>It is intentionally breadthful. I think of this document as the <strong>BEDROCK</strong> of the world view of the film, the place I would like all of us to be able to return to as a touchstone, the working source from which everything else extends. From my side, this is the bedrock from which I am thinking. From your side, I would like you to consider it the start of your own bedrock for the project, beyond the research and reference you are already pulling. Anything we discuss in person is essentially an extension of what already lives on these pages. <strong>Please feel free to share this with your department at large.</strong> The wider the team that has read it, the more aligned the world we build.</p>
+<p>Think of this as <em>my early thinking laid out openly</em>, with reading and reference attached, so you can read it, push against it, contradict it, extend it, and bring back things I have not thought of yet. Everything here is provisional. The film is going to find what it needs through the work we make together, in tests and walk-throughs and on set, and in the conversations that radiate outward from this orientation.</p>
+<p>Two further things to say up front, because both should colour everything that follows. The first is that the film holds <strong>two perspectives, Rochester's and Antoinette's</strong>. The world looks different from each. Rochester's Caribbean is dense, hostile, sweating, watched. Antoinette's Caribbean is in harmony with her, warm, fertile, mirroring. Same locations, same objects, same light at times, but a different felt life inside them. The audience should be able to read which world we are inside at any given moment. Hold this in your image choices throughout.</p>
+<p>The second is that <strong>nothing in this film should ever feel completely fully resolved, realised, or actualised</strong>. We are dealing in systems and people and places that are not ever any of those things in absolute. There is always something unfinished, something turning, something being made or unmade. Carry that into the image. Frames that do not quite close. Focus that drifts a half-beat before it settles. Light that has not finished deciding what it is. The world of this film resists completion, and the image should resist it too.</p>
+
+<div class="opening-principle">
+<p class="label">An Opening Principle</p>
+<p><strong>The camera in this film is not a neutral instrument.</strong> It is an ethical participant in everything it records. <em>How something is looked at is part of the political argument the film is making.</em> We are building an image system where the camera position carries weight before the scene begins. Hold this as the first principle. Everything else extends from it.</p>
+</div>
+</div>
+
+<div class="premise">
+<p class="box-label">The Film / Central Premise</p>
+<p>This is an adaptation of <strong>Jean Rhys's Wide Sargasso Sea</strong>, published in 1966, now sixty years behind us. Rhys wrote it as a counter to Charlotte Brontë's Jane Eyre, restoring interiority and authorship to the woman Brontë had locked in the attic: Antoinette Cosway, Creole, Jamaican, dispossessed, called mad. Rhys wrote her back into existence.</p>
+<p>Wide Sargasso Sea has been adapted before, but never through a contemporary cinematic language that fully realises the scale, psychology, and political resonance of Rhys's intervention. Those earlier versions approached the text as literary translation. This film approaches it as <em>reactivation</em>. My adaptation does not treat the novel as heritage but as <strong>living architecture</strong>, a story that speaks directly to how power, identity, and inheritance continue to shape the present.</p>
+<p>This is a period piece, but one that takes a new approach to period itself. The sound is achronological, gestures across time. The dialogue feels like now. Visual references collapse decades and centuries deliberately. The film is rooted in the years following the Emancipation Act of 1833 and completely alive to the present moment. Past, present, and future are not sequential here. They speak to each other constantly. This is not a repetition of what has been done before. It is a redefinition.</p>
+<p>Antoinette's world is primarily Jamaican. Christophine and Annette carry Francophone Creole culture into the heart of the story. The honeymoon at Granbois extends the geography into the Windward Islands. England is the cold white endpoint until it is not. The film opens on fire and ends on a laugh above a clear sea. <strong>Antoinette is flying home.</strong> What happens between those two moments is this film's argument about knowledge, power, perception, and what it means to be free.</p>
+</div>
+
+<div class="windward-orient">
+<p class="box-label">A Quick Orientation / Jamaica and the Windward Islands</p>
+<p>The film moves between <strong>Jamaica</strong> (where Antoinette is from, where her childhood unfolds at <strong>Coulibri</strong>) and the <strong>Windward Islands</strong> (where the honeymoon at <strong>Granbois</strong> takes place). Worth knowing the difference, because they have different material lives that the image needs to honour.</p>
+<p>Jamaica is a primarily Anglophone Creole world. The Windward Islands are a mixed Anglophone and Francophone Creole region. Martinique is fully French. Dominica and Saint Lucia are formally English-speaking but carry deep French Creole heritage in language, food, music, and material culture. Saint Vincent, the Grenadines, and Grenada are English-speaking with French and indigenous Carib traces. The "Massacre" village in Scene 5 is in Dominica historically. <strong>Christophine is Francophone Creole and her speech is in French Creole. The world she carries with her, into Coulibri at Antoinette's childhood and onward into Granbois, is bilingual</strong>, layered, holding both colonial inheritances and refusing to be reduced to either. Annette holds her own Francophone Creole register at Coulibri, though she does not travel with the household to Granbois.</p>
+<p>For the image: Jamaica and the Windward Islands are kin but they are not the same. The Caribbean is not a single place. Where the script is set in Jamaica, hold the line on Jamaica. Where it is set in the Windward Islands, allow the French Creole layer to breathe through. The wider household and village population span both inheritances and others, including Carib, Arawak, and Taíno residues that the film holds in mind for several characters. Read this geography as an image map. Light in this film travels. So do its meanings.</p>
+</div>
+
+<div class="barbados-note">
+<p class="box-label">A Note on Where We Are Shooting</p>
+<p>We are shooting in Barbados. The film is not set in Barbados. <strong>Hold the line.</strong> Barbados has its own visual signature, its own relationship to architecture, garden, light, and colour, and that signature is not Jamaica's and it is not the Windward Islands'. The lush mountainous interior of Jamaica, the dense forested ridges of Dominica and Saint Lucia, the great house typology of plantation Jamaica, the more modest Windward Island domestic spaces are what we are building toward.</p>
+<p>A useful exercise for our first sit-downs is to go through the scout photographs together with this transposition firmly in mind: how do we move what we have found in Barbados toward Jamaica and toward the Windward Islands? What stays in the frame, what shifts, what gets layered with research from elsewhere. The chattel house typology in particular is doing important work and translates with care.</p>
+<p>This will be one of the real research challenges for the image, and I am flagging it now because it will be the easiest thing in the world to drift into Barbadian visual defaults during prep and shoot. Photographs of Barbados are not the same as photographs of Jamaica. We need to make sure the film reads Jamaican and Windward, even though the soil under our feet is Barbadian.</p>
+</div>
+
+<div class="foundations">
+<h3>Foundations / <em>The Three Registers and the Four Elements</em></h3>
+<span class="h3-sub">The foundational knowledge base</span>
+<p>Two operating frameworks run through every part of this document and every frame of the film. They are the foundational knowledge base for our work together, and I want them to be active in every image decision rather than only stated up front.</p>
+<p><strong>The Three Registers.</strong> Every scene, every space, every body, every object in this film is operating on three planes simultaneously.</p>
+<p><strong>Material.</strong> What the camera literally records. The texture of plaster, the weight of a chair, the fall of cloth, the dust on a windowsill, the way light catches one specific surface and refuses another. The fact of the image.</p>
+<p><strong>Spiritual.</strong> What the space holds beyond what it shows. The energy of the room, the presence of what cannot be seen, the way a place feels before it is described. The work the image is doing on the felt atmosphere of the scene.</p>
+<p><strong>Ancestral.</strong> The layered time that runs through the image, both the past it carries and the future it is becoming. The ancestral is not only what came before us. It is also what we are becoming for those who come after. <em>Ancestral here means past and future at once.</em> The drum is the first telephone. A frame can speak forward as well as back. What we make now reaches forward as much as it reaches back.</p>
+<p>The discipline I would like us to hold across every image decision is to test it against all three. <strong>What does this do materially. What does it hold spiritually. What does it carry ancestrally.</strong> If a frame is not doing work on at least one register, consider whether it belongs in the film. If a frame is doing work on all three, you have found the centre of the image.</p>
+<p>Alongside the three registers, the <strong>four elements</strong> operate throughout the film. <em>Water, fire, air, earth.</em> Operative, not symbolic. Water is the pool, the rain, the sweat, the linen-washing river, the Sargasso itself. Fire is the burn at Coulibri and at Thornfield, the candle, the flamboyant tree at the end, the sun that does not relent. Air is the wind in Annette's hair on the veranda, the breath through Rochester's corseted ribs, the moths flying into the flame. Earth is the mud at the hem, the dirt under the nails, the path through the village, the ground that takes the body in. The image is in conversation with all four. Linen darkens with sweat, hems collect mud, sleeves catch on vines, and a white nightgown takes the colour of fire when the room burns red.</p>
+
+<div class="foundations-note">
+<p>If it helps to think of these registers musically: material is the drum, spiritual is the bass, ancestral is the voice across generations. The film is the score they make together. Cinematography sits inside that score, never above it and never under it.</p>
+</div>
+</div>
+
+<div class="universal-note">
+<p class="box-label">Two Standing Notes to Carry Through</p>
+<p><strong>The orange-red moon.</strong> The red of the hammock evening in Scene 17, "the sky burns red," is already, in that moment, foreshadowing the deep orange moon Antoinette sees before flying home in Scene 113. <em>The body remembers forward.</em> Same chromatic register returned at the moment of freedom. Track this through the lens. The light that the film ends in is already inside the light it begins in.</p>
+<p><strong>Antoinette flies home.</strong> Not abstract freedom, not death. <em>Home.</em> The Caribbean sea at the end of the film is clear, dazzling, no sargassum. The image holds this from the first frame onward, even where it cannot show it yet. Everything we build is, in its small way, a step toward that homecoming. Hold the work with that weight.</p>
+</div>
+
+<div class="divider"><span class="divider-mark">Sections 01 — 23</span></div>
+
+<!-- 01 CAMERA AS MORAL PARTICIPANT -->
+<div class="section">
+<div class="section-header">
+<span class="section-number">01</span>
+<h2 class="section-title">The Camera as Moral Participant / <em>How Something is Looked At</em></h2>
+<span class="section-sub">The lens as ethical position, inheritor of image histories</span>
+</div>
+<div class="section-body">
+<p>I want to name this directly because it is the first principle of how I am building the image of this film. <strong>The camera is not a neutral observer.</strong> It is an ethical participant. It is an inheritor of image histories, and those histories have weight. The camera that points at a Black body in the Caribbean in the 1830s carries with it the whole archive of colonial photography, of the ethnographic gaze, of the plantation portrait. That inheritance cannot be wished away. It can only be answered.</p>
+<p>The camera in this film is capable of <em>domination</em> or <em>witnessing</em>. It is capable of <em>violating opacity</em> or <em>honouring it</em>. It is capable of <em>tenderness</em> and capable of <em>theft</em>. Every time we set up a shot we are choosing one of these capacities and refusing another. The frame's politics begin before the actor enters it.</p>
+<p>This is why the dual perspective in the film, Rochester's POV and Antoinette's POV, is not only a stylistic device. It is two ethical positions in dialogue. Rochester's camera moves through the Caribbean as a man for whom the world is an extension of his right to know it. Antoinette's camera moves through the same world as someone who belongs to it. <strong>Two cameras, two inheritances, occupying the same locations.</strong></p>
+<p>I would like the image to <em>learn</em> over the course of the film what it is permitted to see and what it must refuse to take. By the time we arrive at the Thornfield battlements in the final act, the camera should be a different camera than the one that arrived at the dock in the opening sequences. The film should have done something to it.</p>
+<ul class="threads">
+<li><strong>The colonial photographic archive</strong> and what it teaches the contemporary camera about itself. The Adolphe Duperly studio. Plantation portraiture. The ethnographic survey. The image of the enslaved person as object, then as type, then as subject. What our camera inherits from each of those moves.</li>
+<li><strong>The camera as witness rather than possessor.</strong> Frames that observe without claiming. The discipline of staying back. The discipline of holding the long shot. The refusal of the close-up where the close-up would consume.</li>
+<li><strong>The frame that protects.</strong> There are moments in this film where the right cinematographic choice is to give the body its privacy, even when the action is dramatic. Antoinette in the attic, before Scene 109, is a body that the film has been watching too closely for too long. The image should know that.</li>
+<li><strong>The Rochester POV</strong> as the camera that takes. <strong>The Antoinette POV</strong> as the camera that holds. The film moves between them and the audience should feel the difference at the level of the image, not only at the level of what is in the frame.</li>
+</ul>
+<div class="script-note"><p><strong>From the script:</strong> The two thermal saturations are the most extreme version of this argument. Scene 37, when Rochester flees Daniel's home, the image oversaturates until he becomes a white silhouette against black. Scene 113, at the Thornfield battlements, the image saturates again as Rochester disappears into white while calling for Bertha. <em>The camera refuses to hold him at the moment he ceases to be able to possess.</em> Both moments are the image making a decision.</p></div>
+</div>
+</div>
+
+<!-- 02 SOMATIC ARGUMENT -->
+<div class="section">
+<div class="section-header">
+<span class="section-number">02</span>
+<h2 class="section-title">The Somatic Argument / <em>Caribbean Body, English Body</em></h2>
+<span class="section-sub">The image as the most direct translator of the body in place</span>
+</div>
+<div class="section-body">
+<p>Cinematography in this film is the most direct translator of a somatic argument the script is making. <strong>The Caribbean body and the English body are not the same body in their respective spaces, even though anatomically they are the same body.</strong> They breathe differently. They sweat differently. They move differently. The cloth on them composes how they can be in the air around them, and the air around them composes how the cloth can be on them.</p>
+<p>Heat is a cinematographer here. So is damp. So is salt, sun, mildew, mud, rain, sweat, intimacy, firelight, English cold. The image is alive to these. The lens registers a Caribbean afternoon differently from an English afternoon, and that difference is not just in the colour of the light. It is in what the light is doing to the body it touches.</p>
+<p>Rochester arrives in full English layering and the heat starts to undo him almost immediately. By the time he is in the forest in Scene 31, the camera is looking at a body that has lost its compositional certainty. He sweats anxiously. He flushes. His knee shakes. His thumb picks at his index finger. The body is leaking through the man. The image needs to register this not as illness, but as a body in disagreement with its own architecture.</p>
+<p>Antoinette is in physical harmony with her environment. Her body sweats comfortably. Her skin meets the air. Her hair holds water. She is at home in her own somatic life until Rochester begins the process of removing her from it. Track this. <em>The body in harmony is itself a cinematographic event.</em></p>
+<p>Christophine occupies her own register entirely. She is dressed by her own tradition for the climate she is in. Her body is composed. The image should treat her composure as authority, not as performance. She is not styled. She is herself, immaculately. <strong>This is one of the great cinematographic gifts in the film, and it should be lit and framed accordingly.</strong></p>
+<p>Daniel, in Scene 37, is a body trapped in sealed heat. Sweat without ease. The room itself is fevered. He chews his stick. He blows his nose into the red tablecloth. The camera holds him in a different kind of heat than it holds anyone else.</p>
+<div class="cross-pollination">
+<span class="cp-label">In conversation with Ola / Costume and Evi / Hair and Make-up</span>
+<p>The somatic argument is made simultaneously by what is on the body, what the body itself is doing, and how the image registers both. <strong>An early test with cloth, skin, sweat, and lens is essential before we lock anything.</strong> The white of Antoinette's nightgown reads differently under the red light of the burn than it does on a stand. Rochester's flushed skin reads differently in tungsten than in daylight. We are designing for the camera and for the actor's body simultaneously, and the only way to know what we have is to put them all in the room with the lens.</p>
+</div>
+<div class="script-note"><p><strong>From the script:</strong> Scene 3, Rochester wakes from a fever dream with sweat on his face and hair, trying to straighten himself into English composure. Scene 18, Antoinette licks the sweat from Rochester's chest "like drops of water from a leaf." Scene 37, Daniel sweating and woozy in his worn-out white singlet. The somatic argument is being made before any of these characters speak.</p></div>
+</div>
+</div>
+
+<!-- 03 LIGHT GRAMMAR -->
+<div class="section">
+<div class="section-header">
+<span class="section-number">03</span>
+<h2 class="section-title">Light Grammar / <em>Light as Revelation, Not Illumination</em></h2>
+<span class="section-sub">What the lens is for. What the lens refuses</span>
+</div>
+<div class="section-body">
+<p>Light in this film is not there to make things visible. It is there to <em>reveal</em>. Those are not the same thing. Illumination is technical. Revelation is moral. The first decision the cinematography of this film makes, in every scene, is what kind of seeing the light is going to permit.</p>
+<p>I want us to lean into <strong>available light</strong> wherever the production allows. Practicals carrying the emotional register. The candle in Scene 109 as the sole source for the attic transformation. Oil lamps. Firelight. Moonlight through louvered shutters. The sun as a presence, not a level. Where we must supplement, the supplement should be invisible. The image should always feel as though it has found the light it is using, not built it.</p>
+<p>There is a specific cinematographic question this film cannot avoid, which is <strong>how Black skin holds light</strong>. The history of photographic and cinematographic exposure standards is a history with politics in it. The default has not been neutral. Many of the most beautiful images of Black bodies in the moving-image canon have been made by cinematographers who refused those defaults and built their own. <em>This film stands in that lineage.</em> The exposure decision in this film is a political decision, not a technical one. We are not lighting toward a European standard and correcting. We are lighting toward the actual body in the actual room and trusting the lens to hold what is there.</p>
+<p>Roy DeCarava's photographs are a primary reference for this. The depth of the blacks. The way light enters dark space and articulates without flattening. <em>The Sweet Flypaper of Life</em>, his collaboration with Langston Hughes, is in the image-memory of this film. So is the work of the Kamoinge Workshop. Seydou Keïta. Malick Sidibé. Sory Sanlé. The image archive of Black interiority that does not need to translate itself to be legible.</p>
+<ul class="threads">
+<li><strong>The candle in Scene 109</strong> as a study in what one source can do. The attic does not transform because the walls move. It transforms because the light withdraws into a pool and the room falls outside the reach of that pool. <em>Underexposure as architecture.</em> This is the deepest example in the film of light grammar making a philosophical argument.</li>
+<li><strong>The thermal sequences</strong> as light that bypasses the entire ideology of exposure. Heat is heat. The camera reads it without the inheritance of racialised exposure calibration. The thermal moments are an argument and a relief at once: the image briefly liberated from the politics it normally has to negotiate.</li>
+<li><strong>Tropical light</strong> as a specific photographic problem. The intensity of Caribbean sun. The way it bleaches white surfaces and saturates colour at the same time. The hour and angle. The way it falls through dense vegetation in the forest scenes, broken into shafts. The way it sits flat on the sea.</li>
+<li><strong>English light</strong> as the inversion. Weak, low, northern, the cold drained register that Antoinette is transported into in Act 3. The English light is itself a kind of imprisonment. The attic window slowly disappearing under snow is the most extreme version of this: light reducing across a sequence until it becomes a white square that no longer illuminates.</li>
+<li><strong>Firelight</strong> as the colour-temperature register of liberation. The Coulibri fire. The Thornfield fire. The candle in the attic that becomes the fire on the staircase. Track the warming through the film. The image moves from cool to warm at the moments of greatest cost and greatest freedom.</li>
+</ul>
+<div class="cross-pollination">
+<span class="cp-label">In conversation with Nora / Production Design</span>
+<p>Light grammar and surface grammar are inseparable. <strong>Dark wood, dark plaster, walls in deep shadow tones that read as solid in normal light and recede entirely when a single source is the only one in the room.</strong> Nora's work has built the attic to be a room that can lose its visible edges when the moment requires. The candle in Scene 109 needs walls that will absorb it rather than bounce it back. The materials in the corridor and dining room of Thornfield in the burn sequence have been selected for their behaviour under red, orange, and yellow light. Some surfaces will read clean and saturated. Others will go muddy in ways we do not want. This requires testing in prep, together.</p>
+</div>
+<div class="script-note"><p><strong>From the script:</strong> Scene 108, the attic window is "packed with snow and ice. A white square, nothing beyond." Scene 109, as Antoinette walks the perimeter with the candle and burns the rope free, "we can no longer see the walls. There is only ANTOINETTE surrounded by thick darkness and deep shadow." The candle and candle holder become the sole light source. Pools of light only, the rest in negative black space.</p></div>
+</div>
+</div>
+
+<!-- 04 FRAME GRAMMAR -->
+<div class="section">
+<div class="section-header">
+<span class="section-number">04</span>
+<h2 class="section-title">Frame Grammar / <em>The Composed Argument</em></h2>
+<span class="section-sub">Composition as proposition. The image that does not quite resolve</span>
+</div>
+<div class="section-body">
+<p>The frame in this film is not a window. It is a proposition. Every composition is an argument the image is making about what is centred and what is allowed at the edge, what is held and what is permitted to escape, what is in focus and what the lens has decided to refuse.</p>
+<p>I want us to build a frame grammar that is <strong>willing to be unresolved</strong>. Compositions that hold a slight asymmetry. A horizon that is not quite level. A figure that is a fraction off-centre. The image carrying the same wobble that the world it depicts carries. <em>The world of this film resists completion, and the frame should resist it too.</em></p>
+<p>The threshold is one of the most important compositional events in this film. Doors, windows, partitions, half-open shutters, the thin partition in Scene 77, the window through which Antoinette sees Rochester and Amelie framed together in Scene 38. <strong>The threshold is where the film is most honest about who is being seen by whom and what kind of seeing it is.</strong> Build a vocabulary of threshold shots. The frame inside the frame. The body partially obscured. The watcher watching. The camera holding the doorway as its own subject.</p>
+<p>The off-screen is also a compositional event. The shape that the body cut into the air a second before. The presence that the frame implies but does not show. The character we know is in the room but the camera will not bring forward. This is where the film's spiritual register often does its work: in what the frame is choosing not to show us.</p>
+<ul class="threads">
+<li><strong>Hitchcock's frame as psychological architecture.</strong> The way a composition can be a state of mind. The frame that contains something it is anxious about. The geometry of dread.</li>
+<li><strong>Bergman's face as landscape.</strong> The face that takes up the whole frame and becomes terrain to be read. The close-up that does not interrogate but accompanies. The face as a place the camera enters rather than examines.</li>
+<li><strong>Tarkovsky's duration</strong> as a compositional choice. The frame held long enough that the eye stops looking for information and begins to dwell. <em>The image becoming a place to be inside.</em></li>
+<li><strong>Apichatpong Weerasethakul's forest frames.</strong> The way trees, light, and bodies arrange themselves without forcing legibility. The image as ecosystem. Particularly useful for the forest sequences in this film, which need to refuse Rochester and welcome Antoinette through the same geometry.</li>
+<li><strong>The doubled witness.</strong> Antoinette in Scene 38 sees Rochester and Amelie framed together through a window. The shot is a shot of a shot. The composition is doing the witnessing the dialogue cannot.</li>
+</ul>
+<div class="cross-pollination">
+<span class="cp-label">In conversation with Nora / Production Design</span>
+<p>Design the thresholds together. <strong>Louvered shutters that can be closed. Doors that hang with intention. The thin partition in Scene 77 that does not quite divide the dressing room from the bedroom. Windows as compositional instruments, not just sources.</strong> The same room, framed two different ways, can be two different rooms. Nora and I have been talking about this from the start. Bring yourself into that conversation early.</p>
+</div>
+<div class="script-note"><p><strong>From the script:</strong> Scene 38, Antoinette stands at a window and sees Rochester and Amelie framed together inside the room beyond. The window does the witnessing. Scene 77, after the love potion night, Rochester pulls the white sheet over Antoinette's sleeping face, covering even her face, and watches her through the cracks in the partition. She is "like a corpse." Both the sheet and the partition are compositions doing what dialogue cannot. Scene 31, the camera circles Rochester as he digs in the forest, his face emerging with the black mask of dirt. The composition is the conclusion of something his body has been doing for the whole scene. <em>And across the reckoning at Scenes 42 to 71, an entirely new compositional register: the still tableau. The figures held in arrangement, the frame closer to painting than to film. The film's most loaded moments arrest rather than move.</em></p></div>
+</div>
+</div>
+
+<!-- 05 BREATH -->
+<div class="section">
+<div class="section-header">
+<span class="section-number">05</span>
+<h2 class="section-title">Cinematography as Breath / <em>Respiration, Constriction, Release</em></h2>
+<span class="section-sub">When the image inhales. When it holds. When it exhales</span>
+</div>
+<div class="section-body">
+<p>I want us to think about the cinematography of this film as a body that breathes. Frames that <em>inhale</em>. Frames that <em>constrict</em>. Cuts that interrupt breath. Durations that create respiration. The shutter as a kind of breathing.</p>
+<p>The film moves between suffocation and release across its whole arc. <strong>England is held breath.</strong> Walls close. Curtains drawn. Air thick with the inheritance of theft. The camera in Thornfield should feel pulled tight, the lungs of the image compressed. <strong>The Caribbean is porous breath.</strong> Air moves through the houses. Shutters open. Wind in the trees. The camera can expand. <strong>The Master of None sequence is fragmented breath.</strong> Cuts that hyperventilate. Rhythms that catch and release. The image breathing in the same broken pattern as the man inside it. <strong>Underwater is suspended breath.</strong> The Atlantians. The Sargasso. The lung's argument with the deep. <strong>The Thornfield burn is the final exhalation.</strong> Everything the film has been holding comes out.</p>
+<p>This is not abstract. It translates into specific choices. Shot length. Camera movement. The decision to push in or pull back. The choice of where to cut and where to refuse the cut. <em>The film should sometimes feel as though it is breathing against the audience's own breath.</em> Faster than them in moments of dread. Slower than them in moments of held grace. The image as a respiratory event.</p>
+<ul class="threads">
+<li><strong>The held breath frame.</strong> The long take that refuses to release. The camera that will not cut. The shot that becomes uncomfortable to watch and earns something for it. This is the visual cousin of Rochester's corset, the body that cannot draw a full breath.</li>
+<li><strong>The porous breath frame.</strong> The take that lets the world walk through it. Wind. Sound. A passing body. A bird. The film not insisting on every frame being authored. The image breathing in air it did not arrange.</li>
+<li><strong>The fragmented breath frame.</strong> The Master of None sequence in Scene 96. The cut as interruption. The body's tempo lost to itself. The camera complicit in the disarray. The reckoning sequence at Scenes 42 to 71 is fragmented breath at structural scale: hooves becoming crowd becoming children becoming Coco's scream becoming Annette's scream. <em>One breath transforming into another the way one image transforms into another.</em></li>
+<li><strong>The suspended breath frame.</strong> Underwater. The Sargasso. The Atlantians. The image where time stops because the air does. <em>Pearl divers in old footage as a reference for what suspended breath looks like through a lens.</em></li>
+<li><strong>The exhalation.</strong> The Thornfield burn as the final release of everything held. The wall of fire as breath that has been waiting a hundred and fifty years to come out.</li>
+</ul>
+<div class="script-note"><p><strong>From the script:</strong> Scene 3, Rochester wakes from fever and tries to straighten himself into English composure. The first breath the camera should register. Scene 96, "Master of None," fragments. Scene 113, the wind on the battlements, Antoinette's hair flying out behind her. The exhalation.</p></div>
+</div>
+</div>
+
+<!-- 06 RIGHT TO OPACITY -->
+<div class="section">
+<div class="section-header">
+<span class="section-number">06</span>
+<h2 class="section-title">The Right to Opacity / <em>Glissant, Visibility, Refusal</em></h2>
+<span class="section-sub">Partial visibility as dignity. Darkness as protection</span>
+</div>
+<div class="section-body">
+<p><strong>Édouard Glissant's <em>right to opacity</em></strong> is one of the most important theoretical anchors of the image in this film. In <em>Poetics of Relation</em> Glissant argues that the demand for total legibility, the insistence that one be fully understood by another in order to be granted reality, is itself a form of colonial violence. <em>"I demand for all the right to opacity."</em> Not the right to be hidden, but the right not to be reduced to what can be seen and named by another.</p>
+<p>The camera in this film holds that right. Not everything must be fully visible. Not everything must be resolved. <strong>Partial visibility is dignity. Darkness is protection. Obscurity is refusal of colonial legibility.</strong> The contemporary cinema reflex is to over-expose, to over-explain, to over-frame. Our reflex must be the opposite. The image earns its way toward the visible. It does not assume it.</p>
+<p>This is especially important for Christophine, for Antoinette in her interior states, for the spiritual sequences, for the forest, for the Atlantians, for the Arawakan ancestor in Scene 97. These are not failures of access. They are <em>refusals of access</em>. The camera that knows when to look away is more powerful than the camera that insists on looking.</p>
+<ul class="threads">
+<li><strong>Glissant's <em>Poetics of Relation</em></strong> read for the opacity passages specifically. The argument that legibility on one party's terms is the death of relation. The image that respects relation respects opacity.</li>
+<li><strong>The body framed at the edge.</strong> Christophine partially out of frame at moments when she is most powerful. The decision to give her body its own privacy from the lens.</li>
+<li><strong>The face that is not the centre.</strong> Antoinette's face given the slow approach, the side-on, the angle that does not demand. The camera arriving at her face when she is ready to be arrived at, not when narrative wants it.</li>
+<li><strong>Darkness that is not absence.</strong> The dense shadow in Christophine's kitchen. The forest under canopy. The attic when the candle has withdrawn. <em>Darkness as the architecture of a different kind of seeing.</em></li>
+<li><strong>The frame that refuses to translate.</strong> French Creole dialogue without subtitles in certain moments. Christophine's body language without explanation. The image trusts the audience to sit inside what they cannot fully decode.</li>
+</ul>
+<div class="script-note"><p><strong>From the script:</strong> Scene 97 is a black screen with the Arawakan ancestor speaking. The deepest opacity in the film. The image has chosen to give the ancestor the dignity of being heard without being looked at. Scene 109, the attic dissolves into shadow with pools of candle light. Antoinette becomes legible only where she chooses to be illuminated. The image is in her hands now, not ours.</p></div>
+</div>
+</div>
+
+<!-- 07 FORMAT AND LENS -->
+<div class="section">
+<div class="section-header">
+<span class="section-number">07</span>
+<h2 class="section-title">Format and Lens / <em>The Negative, the Glass, the Land</em></h2>
+<span class="section-sub">A conversation we will have together, with options held open</span>
+</div>
+<div class="section-body">
+<p>I want us to keep the format conversation open and ambitious for as long as the production will allow. <strong>The dream is 35mm. Super 35 where possible.</strong> The 8-perforation horizontal negative if the budget can hold it. A negative large enough that the Caribbean land, in all its scale and density, has somewhere to live. <em>The driver is this: the land is a character in this film, and the framing of land as character determines the image at every level.</em></p>
+<p>I am also interested in pushing into <strong>VistaVision</strong> and <strong>Technirama</strong> as collaboration points. These are not nostalgia choices. They are large-format intelligences that allow image scale and grain in a particular relationship. The fineness of detail at distance. The breath of the wide. The way the frame can hold both a body and the whole landscape behind it without flattening either. Worth conversation early.</p>
+<p>Where 35mm is not practical, where digital is the operational default, I want us to have <strong>the conversation with grade and post ahead of the shoot</strong>, not after it. Colour correction in particular. We push the digital image toward film through the photographic decisions we make on set, in tandem with the work the colourist will do after. The grade is not a salvage operation. It is part of the cinematography. The conversation begins in prep, not in post.</p>
+<p>On lens: my own instinct goes <em>spherical</em>. I find the spherical frame more honest to the eye and more capable of holding the kind of unresolved compositions we have just been talking about. But I am genuinely open to the <em>anamorphic</em> conversation, and I would like us to have it together. The anamorphic frame has its own arguments: the horizontal compression, the oval bokeh, the way light flares laterally. Both are alive to me. I want to hear what you instinctively reach for.</p>
+<p>Whichever way we go on the spherical / anamorphic question, the lens lineage is open. Russian, French, Japanese glass lineages and beyond. Not capped at the 90s. <strong>Current and forthcoming glass on the table.</strong> Vintage glass where it earns its place by what it does, not by what it is. The lens that is right is the lens that helps us hold the land as character. That is the test.</p>
+<ul class="threads">
+<li><strong>The negative as land.</strong> Larger negatives can hold the Caribbean's intensity at scale. The dense vegetation, the layered green, the receding mountains, the sea as continuous element. The image has somewhere to put what it sees.</li>
+<li><strong>VistaVision and Technirama</strong> as historical large-format references and as potential production directions. The grain structure. The aspect possibilities. The way the format speaks to a sense of the land.</li>
+<li><strong>Digital pushed toward film.</strong> If the production lands in digital, the conversation about how we get the digital image to behave like a film image needs to begin in prep with the grade team. Sensor choice, ISO discipline, log space, lens character, post pipeline.</li>
+<li><strong>Spherical glass</strong> for honest compositional space and the unresolved frame. <strong>Anamorphic glass</strong> for the horizontal compression, the flares, the felt scale of the landscape. Both have arguments. We will test.</li>
+<li><strong>Glass lineages.</strong> Russian, French, Japanese, and beyond, with no era cap. Vintage where it earns its place. New where it earns its place. The lens that helps us hold the land is the right lens.</li>
+</ul>
+<div class="provocation-box">
+<p class="box-label">A Provocation</p>
+<p>What does it mean to shoot the Caribbean on a lens that has only ever seen Europe before? What does it mean to shoot it on a lens that has only ever seen Japan before? <em>Lenses have their own travel histories.</em> A piece of glass is a piece of inheritance. The lens we choose enters the frame with its own past. I want us to be conscious of that, not afraid of it. The film's argument about reactivation extends to the apparatus that records it.</p>
+</div>
+</div>
+</div>
+
+<!-- 08 COLOUR THEORY -->
+<div class="section">
+<div class="section-header">
+<span class="section-number">08</span>
+<h2 class="section-title">Colour Theory / <em>The Chromatic Argument</em></h2>
+<span class="section-sub">Reds answering reds. Whites that go spectral. The orange-red moon</span>
+</div>
+<div class="section-body">
+<p>The film is doing chromatic work at the level of argument, not decoration. Nora and I have been deep in this work on the production design side, and the cinematography is the place where those chromatic decisions either land or fall apart. The image is the place where colour either becomes the argument the script intends or becomes the wallpaper of a costume drama. We are aiming for the first.</p>
+<p>Several through-lines that I want us to track at the lens:</p>
+<ul class="threads">
+<li><strong>White.</strong> Antoinette wears white throughout the film. The materials and cuts vary. The colour does not. What changes are the shades and what the white is carrying: the crisp imposed white of the bridesmaid's dress, the lived-in sun-yellowed white of Coulibri daywear, the borrowed Tia-stained white of the dress-swap inside the reckoning at Scene 71, the wet white that trails in mud, the wedding white, the carriage whites at every threshold of her life, the white nightgown of the attic reduced to its essence. <em>By the time of the Thornfield fire, that white takes the red light around her and becomes spectral.</em> The audience should feel that her white has transformed. The lens has to be capable of that transformation. White can lift, blow out, take colour from environment, or hold its own depending on the cloth's weave, the light's grade, and the optical character of the lens. We test fabrics on camera early, with Ola and with Nora.</li>
+<li><strong>Red.</strong> Red is the colour of bodily intimacy and bodily life. The red ants on Rochester's law books. The bull's blood coffee. The long white scars on Antoinette's thigh that Christophine reveals in Scene 89. Tia's stone drawing blood from Young Antoinette's forehead inside the reckoning at Scene 71, where Tia is wiping the blood and Antoinette is wiping Tia's tears in the dress-swap moment. The intrusive flash of Young Antoinette pressing her own nails into her skin at Scene 49. <em>Red as the body's refusal to be merely possessed.</em> Most importantly, the two red tablecloths: the blood-red tablecloth in Daniel's home in Scene 37, and the red tablecloth Antoinette deliberately ignites at Thornfield in Scene 111. <strong>One red answers another across continents.</strong> Track this chromatic motif at the lens. Same red, two different latitudes, two different functions, one conversation. Then there is a third register of red the script has introduced: <strong>the deep red moments that momentarily fill the screen</strong> at Scene 73 and again at Scene 83, both at the point of the Bertha naming, each accompanied by a high-pitched scream of sound. <em>Pure red without subject, the colour briefly the only thing in the frame.</em> These are not effects. They are the body's interior arriving on the surface of the image for a single beat.</li>
+<li><strong>Gold.</strong> Gilt frames around Annette, the Miller's Daughter, the patriline portraits. Christophine's heavy earrings. The Thornfield dining service. Gold as accumulation and refusal at once. The same metal worn by colonial accumulators and by Christophine whose ancestors made the goldsmithing tradition. <em>Contested ground.</em> Light catches gold differently depending on which body or surface holds it. The image should know the difference.</li>
+<li><strong>Brown / earth.</strong> Antoinette's white dress trailing in mud in Scene 6. Christophine's dress trailing brown in Scene 11. Young Antoinette's brown footprints on the white veranda inside the reckoning. Rochester's dirt-mask in Scene 31. <em>Brown as the land's mark on the body.</em> Mud on a white dress is shame in one reading and sacrament in another. The image lets the audience inhabit both.</li>
+<li><strong>Black.</strong> Skin. The Atlantians' second eyes opening on closed eyelids. The mound in Daniel's corner (the Obeah residue: black earth, dead skin, feathers). Bull's blood coffee. Rochester's dirt-mask. The black screen of Scene 97 (the Arawakan ancestor speaking). The black silhouettes of the women in the ruined plantation house in the opening fire. The intrusive flash of white slugs shrivelling into molten black inside the reckoning at Scene 68. <strong>Black as the colour of what cannot be possessed by colonial sight, and as the colour that one extreme of white collapses into.</strong></li>
+</ul>
+<div class="provocation-box">
+<p class="box-label">The Fire Sequence / A Chromatic Solution</p>
+<p>The end-fire sequence at Thornfield is a major chromatic event for cinematography. Because of practical and budgetary constraints on the scale of physical fire we can stage, we are deliberately working with <strong>red, orange, and yellow light, used abstractly, to echo the colours of fire and heighten the sense of blaze</strong>. The light is doing the work that flame would do at higher budget. <em>This is colour theory as practical solution and as philosophical argument at once.</em> The film is playing with the difference between what Antoinette perceives in scale and intensity and the material actuality of the fire she has set. The burn lives partly in her mind, partly in the rooms, and the chromatic abstraction holds both at once. The surfaces, finishes, fabrics, and dressing materials in the corridor, dining room, and staircase have been selected by Nora with their behaviour under red, orange, and yellow light fully considered. Antoinette's white nightgown has been chosen by Ola for how it will take and hold that light. The image is the meeting place of those decisions.</p>
+</div>
+<p>The orange-red moon foreshadow runs through this. The red of the hammock evening in Scene 17, "the sky burns red," is already, in that moment, foreshadowing the deep orange moon Antoinette sees before flying home in Scene 113. <strong>Same chromatic register returned at the moment of freedom.</strong> The body remembers forward. The light remembers forward. The image holds the ending inside its beginning.</p>
+<div class="cross-pollination">
+<span class="cp-label">In conversation with Nora / Production Design and Ola / Costume</span>
+<p>Colour theory in this film is a three-department collaboration. Nora is building the surfaces that take the light. Ola is dressing the bodies that move through it. The lens is the meeting place of those decisions. <strong>Plan camera tests in prep with both departments present.</strong> The white we choose for Antoinette's nightgown, the red of the tablecloth, the gilt of the frames, the brown of the earth, the black of the candle pool, all of these need to be seen through the lens before they can be locked.</p>
+</div>
+<div class="script-note"><p><strong>From the script:</strong> Scene 17, the hammock evening, "the sky burns red." Scene 37, Daniel's blood-red tablecloth. Scenes 73 and 83, the deep red flashes that briefly fill the screen at the Bertha naming. Scene 111, Antoinette "carefully lowers her hand and lights the edge of the table cloth. Precision and intention in her movement." Scene 112, the grand staircase "lit in a crimson red." Scene 113, "deep orange moon." The chromatic argument runs end to end.</p></div>
+</div>
+</div>
+
+<!-- 09 RACE, VISIBILITY, EXPOSURE -->
+<div class="section">
+<div class="section-header">
+<span class="section-number">09</span>
+<h2 class="section-title">Race, Visibility, Exposure / <em>The Visual Argument the Film is Making</em></h2>
+<span class="section-sub">Fanon inverted. Thermal as double disappearance. Exposure as politics</span>
+</div>
+<div class="section-body">
+<p>The film is making an argument about race and visibility that operates below the level of dialogue. It is being made through cinematographic decisions. I want to name those decisions explicitly so we can build them with intention.</p>
+<p><strong>The Fanon Inversion.</strong> In <em>Black Skin, White Masks</em>, Frantz Fanon writes about <em>epidermalization</em>: the process by which racial inscription is forced onto the skin, by which Black bodies are made to wear the meanings white culture insists on. The film inverts this argument in <strong>Scene 31</strong>. Rochester strides into the forest "out to conquer," loses the paved road, panics, and begins to dig with his bare hands. The camera circles. By the time it discovers his face, the dirt of the land he came to dominate has made a black mask of his white skin. The script names it directly: <em>"White skin, Black mask."</em> That this moment now sits relatively early in the film, rather than late, is structurally important. <strong>The inversion happens before Rochester has even understood what kind of place he is in.</strong> The visual argument is that racial inscription is not stable. The coloniser who travels to the Caribbean to extract value ends up wearing the face of what he came to dominate from almost his first walk into the land. <strong>The image carries this without annotation.</strong> The body has been doing the work for the whole scene before the face is revealed. The camera trusts the audience to read it.</p>
+<p><strong>The Thermal Double Disappearance.</strong> Two thermal sequences in the film operate as structural rhyme. In <strong>Scene 37</strong>, Rochester flees Daniel's home and the image oversaturates until he becomes a white silhouette against black. In <strong>Scene 113</strong>, at the Thornfield battlements, Antoinette on the rooftop can make out Rochester's shape inside the fire but nothing more. The image saturates again. <em>Rochester disappears into white while calling for Bertha.</em> He is calling her name at the moment he ceases to be visible. <strong>The possessor vanishing at the moment the thing he tried to possess becomes free.</strong> Both moments are the same argument made twice across the length of the film. The thermal logic is not a visual effect. It is a statement about how race is constructed through vision, and what happens when that construction is inverted.</p>
+<p><strong>Exposure as a political act.</strong> The standard photographic and cinematographic exposure history was calibrated to white skin and corrected for everything else. To choose a different default, to expose for the actual body in the actual room without reference to a European standard, is a political decision. <em>This is the lineage of cinematographers and photographers we are working inside.</em> The film does not need to announce this argument. It only needs to make it consistently, every day on set, every shot.</p>
+<ul class="threads">
+<li><strong>Fanon's <em>Black Skin, White Masks</em></strong> read for the epidermalization passages specifically. Then read again with Scene 31 in hand. The film's visual argument is in dialogue with Fanon and inverts him at the same time.</li>
+<li><strong>The thermal camera as visual instrument.</strong> Heat is heat. The lens reads it without the inheritance of racialised exposure calibration. <em>An ideologically clean visibility.</em> The two thermal sequences are the film's clearest moments of saying so.</li>
+<li><strong>The history of photographic exposure standards.</strong> Shirley cards, Kodak's calibration history, the slow and partial correction of that history, the cinematographers who refused it. <em>The exposure decision in this film is a choice between inheritances.</em></li>
+<li><strong>Stuart Hall on the relationship between race and representation.</strong> Encoding and decoding. The image as always already political.</li>
+</ul>
+<div class="script-note"><p><strong>From the script:</strong> Scene 31, Rochester digging, the camera circling, the face emerging with the mask of dirt. Scene 37, Rochester fleeing Daniel through the saturated thermal. Scene 113, Rochester inside the fire on the Thornfield battlements, calling for Bertha, dissolving into the white of the thermal. <em>Three of the film's most loaded visual arguments. Build them with care.</em></p></div>
+</div>
+</div>
+
+<!-- 10 REGISTERS OF SEEING -->
+<div class="section">
+<div class="section-header">
+<span class="section-number">10</span>
+<h2 class="section-title">The Registers of Seeing / <em>How the Film Looks</em></h2>
+<span class="section-sub">Multiple visual modes the film moves between, never in only one</span>
+</div>
+<div class="section-body">
+<p>The film does not have a single visual mode. It moves between several, sometimes in the same scene. I want to name them clearly so we know what we are switching between, and so the switches themselves become meaningful events rather than accidents.</p>
+<ul class="threads">
+<li><strong>Rochester's POV.</strong> Denser, hostile, the Caribbean as something pressing in. Watched and watching. Compositions that crowd. Light that does not yield. The image of a man whose framework for understanding is failing him in real time.</li>
+<li><strong>Antoinette's POV.</strong> Harmonious, fertile, mirroring. The Caribbean as a place that knows her back. Compositions that open. Light that meets her. The image of a body in agreement with its environment.</li>
+<li><strong>Thermal.</strong> Heat as the principle of visibility. The two thermal sequences in Scenes 37 and 113. An ideologically different image, calibrated outside the racialised exposure history.</li>
+<li><strong>Black and white.</strong> Used for moments of archival weight or ancestral collapse. The image stripped to its tonal essentials. <em>The colour drained out of the world in order to bring something else forward.</em></li>
+<li><strong>Archive intercuts.</strong> See Section 16. These are not inserts. They are another register of the film. The historical document arriving as bleed-through, not as illustration. By the time of Scene 109 (Antoinette in the attic), archive footage is interleaving directly with the live image as Tacky's Rebellion, the Ibos landing, Charlotte Brontë, Jane Eyre's eyes, Nanny Maroon, the Sargasso, Drexciya, Patrice Lumumba, 2Pac begin to surface in the frame alongside her.</li>
+<li><strong>FLASHBACK cards.</strong> The script's marked time-collapse moments. The image moves into the past as a present tense, not as a memory effect. The flashback is not soft-focus. It is sharp and immediate.</li>
+<li><strong>STILL TABLEAU.</strong> A new register that comes into its own with the reckoning sequence and the Tryptic at Scenes 93 to 95. The held frame. The composed group. The image at a kind of held breath. Closer to painting than to film. Often the moment before something turns. The film's most loaded image arrests rather than moves.</li>
+<li><strong>INTRUSIVE FLASH.</strong> A short, charged image that interrupts a longer sequence. A nail pressing into skin. A pair of scissors on the parrot's wing. White slugs shrivelling into molten black. A portrait whose eyes begin to move. These flashes arrive without warning and leave without resolution. They are not memories. They are intrusions, the past pushing into the present at the level of the image itself.</li>
+<li><strong>Imagined snapshots.</strong> What Rochester pictures. What Antoinette pictures. What neither of them is allowed to see. The image as fantasy, projection, or hallucination. The wedding sea-of-faces shifting to almost all black in Scene 32 is the most precise example.</li>
+<li><strong>The doubled POV.</strong> A scene played first from one character's POV, then replayed from the other's. The architecture is explicit in Scene 83, where the bedroom mirroring between Antoinette and Rochester first plays through his eyes and then, after the camera pans away and returns, plays again through hers. The two takes are not the same scene. The wording is slightly different, the gestures slightly different, the atmosphere slightly different. <em>Whose seeing is operative is a question the film keeps asking.</em></li>
+</ul>
+<p><strong>The film should never sit in only one register for too long.</strong> The registers contaminate each other. Antoinette's POV bleeds into thermal. Thermal bleeds into archive. Archive bleeds into Rochester's POV. Still tableau breaks into intrusive flash. The image stays restless. <em>If a scene sits comfortably in only one register, it is probably not doing its best work.</em></p>
+
+<div class="provocation-box">
+<p class="box-label">The Reckoning / The Other Side</p>
+<p>The most demanding sustained sequence in the film for the image is the reckoning beginning at Scene 41, with the chapter title <strong>THERE IS ALWAYS THE OTHER SIDE</strong> arriving across the screen with a dub delay and reverb. From there, the childhood at Coulibri is no longer chronological. <em>Antoinette is telling it to Rochester in the drawing room at Granbois, and the film is staging the telling.</em> The architecture is: <strong>still tableau / intrusive flash / return to the drawing room / still tableau / intrusive flash / return.</strong> The garden, the hand-clapping game, the dancing parents, Pierre in the cot, Godfrey under his tree, Coco's clipped wings, the fire, Annette dragged through the crowd, Tia's stone, the dress-swap. Each beat surfaces as still tableau or intrusive flash, then dissolves back into the present-tense dining room where Antoinette and Rochester are facing each other across a candle.</p>
+<p>The script names what we are doing: <em>"Everything overlaps. No centre. Only reckoning."</em> This is the film's spine made fully explicit. The body remembers forward, the memory speaks in tableau, the present holds the past inside it, and the camera is the meeting place of all three. The hooves of Mr Mason's horses become the sound of a crowd, become children singing, become Coco's scream, become Annette's scream. The image follows that same logic. <strong>One frame transforms into another the way one sound becomes another.</strong></p>
+<p>For the lens, this is a fundamentally different problem from cutting a flashback. The reckoning is not a memory being shown. It is a telling being staged. The dining room never leaves us, even when we are deep inside the garden at Coulibri. The candle between them is doing structural work, the way a campfire holds a circle of bodies around itself across an entire night. Build the registers so that the cut from drawing room to tableau and back is not a cut so much as a respiration.</p>
+</div>
+
+<div class="script-note"><p><strong>From the script:</strong> Scene 41 holds the chapter title. The reckoning runs Scenes 42 to 71. Scene 83 holds the doubled POV. Scenes 93 to 95 hold the Tryptic. Scene 97 is a black screen with the Arawakan ancestor speaking. <em>These are the film's deepest experiments with how it looks. Each of them rewards the lens that knows it is not only watching.</em></p></div>
+</div>
+</div>
+
+<!-- 11 EROTICISM -->
+<div class="section">
+<div class="section-header">
+<span class="section-number">11</span>
+<h2 class="section-title">Eroticism, Desire, Sensual Knowledge / <em>The Erotic as Cinematographic Force</em></h2>
+<span class="section-sub">Not spectacle. Energetic force, psychological destabilisation, spiritual opening</span>
+</div>
+<div class="section-body">
+<p>The erotic in this film is one of its central energetic systems. It is not a tonal layer or a side-note. <strong>It intersects directly with freedom, possession, rhythm, visibility, heat, madness, environment, and knowledge.</strong> In <em>Wide Sargasso Sea</em>, eroticism is tied to freedom and to power, to possession and to colonialism, to nature and to the body, to rhythm and to visibility, to heat and to danger, to surrender and to transformation, to fear and to knowing, to the dissolution of self and to spiritual permeability. <em>It is one of the main ways the film moves between the three registers.</em></p>
+<p>The cinematography must understand eroticism not simply as sexuality, but as <strong>sensorial and spiritual force</strong>. Not eroticism as spectacle. Eroticism as energetic force. As psychological destabilisation. As sensorial intelligence. As spiritual opening. As bodily truth.</p>
+<p>What follows is a set of provocations for how this lives at the lens.</p>
+
+<ul class="threads">
+<li><strong>The camera and desire.</strong> The lens itself should sometimes <em>long, hesitate, drift, surrender, fear proximity, become intoxicated, become overwhelmed</em>. This is different from "shooting sex beautifully." The lens enters states of attraction and destabilisation. Rochester looking at Antoinette. Antoinette looking back. Rochester looking at the Caribbean and not knowing what to do with the look. The body in heat. Wet skin. Breath. Water. Fabric on skin. Touch. Sweat. Stillness after intimacy. <em>The erotic in this film often lives in anticipation, residue, atmosphere, proximity, withheld touch, vibration, rhythm.</em> Not in explicitness.</li>
+<li><strong>Eroticism as knowledge.</strong> The body in this film frequently knows before language does. Erotic experience becomes revelation, prophecy, collapse of repression, access point, spiritual threshold. <em>The erotic is not separate from the philosophical system of the film. It is one of its portals.</em> The erotic is linked directly to madness as access, to Obeah, to possession, to freedom, to THE MISSING, to dub, to frequency, to the forest, to the thermal logic. When the camera registers an erotic moment, it is also registering the body knowing something the dialogue has not yet caught up to.</li>
+<li><strong>Colonialism and erotic fear.</strong> Rochester is repeatedly destabilised by desire, by rhythm, by sensual openness, by permeability, by pleasure, by surrender. His fear of Antoinette is often inseparable from his attraction to her, from his longing, from his envy, from his bodily vulnerability in her presence. <em>Empire depends on containment. Eroticism threatens containment.</em> This makes the twerk sequence, the corset, the heat, the unlayering, the sweat, the forest, dancehall, and touch all politically charged at the level of the image.</li>
+<li><strong>The eroticism of the landscape.</strong> The Caribbean has historically been filmed erotically in colonial literature and image, feminised, penetrated, exoticised, consumed. This film complicates that. The landscape is seductive, dangerous, alive, resistant, unknowable. <strong>The camera must be aware of when it is desiring the landscape, and when the landscape is overwhelming the viewer.</strong> That distinction matters politically. We are not making images of the land that participate in the colonial visual economy. We are making images of a landscape that has its own erotic agency and is doing its own looking.</li>
+<li><strong>Eroticism as rhythm.</strong> Strongly linked to the sonic architecture of the film. Eroticism here is frequently rhythmic: dub, bass, breath, dance, repetition, pulse, sway, water, body tempo. The cinematography can embody this through movement, duration, pacing, oscillation, drift, frame vibration, handheld instability, lingering. <em>The film should sometimes feel like the image itself is breathing against skin.</em></li>
+<li><strong>Sweat as erotic and political.</strong> Sweat is already a motif in this film. It is also a cinematographic event with class, race, climate, and psychology in it. Who sweats comfortably. Who sweats anxiously. Who glows. Who deteriorates. Who harmonises with heat. Who fights it. <em>The lens reads sweat differently on different bodies, and the image's choice of how to read it is part of the argument.</em></li>
+<li><strong>Eroticism and opacity.</strong> Not everything erotic should be fully visible. Obscurity, darkness, partial framing, withheld bodies, fragmented touch, interrupted sightlines are often more powerful than the explicit. <em>Glissant's opacity returns here.</em> The lens that respects the right to opacity in erotic scenes is doing some of the most political work the film asks of it.</li>
+<li><strong>The camera intoxicated.</strong> Not sloppy. Not indulgent. <em>Intoxicated.</em> Intoxicated by colour, by heat, by proximity, by rhythm, by desire, by freedom. Particularly in the forest scenes, the pool scenes, the dance scenes, the post-love-potion scenes, the moments of psychic collapse. This can subtly alter shutter, movement, duration, focus, framing, texture, light behaviour. The image visibly affected by what it is recording.</li>
+<li><strong>Eroticism as liberation AND danger simultaneously.</strong> This is probably the key thesis. The erotic opens people. <em>Opening is dangerous, especially under colonial conditions.</em> The tension between liberation and danger should always remain alive in the image. The pool is sacred and the pool is exposure. The forest welcomes and the forest is where the worst arguments happen. The twerk is freedom and the twerk is captured. The camera holds both at once.</li>
+</ul>
+
+<div class="cross-pollination">
+<span class="cp-label">In conversation with Evi / Hair and Make-up and the Sonic team</span>
+<p>The erotic lives at the surface of the skin and in the rhythm of the body's tempo. <strong>Evi is building the skin we are filming.</strong> Sweat, flush, the way heat sits on the face, the way hair holds water, the body marking moments, the way Antoinette and Rochester each register temperature differently. The sonic team is building the rhythmic architecture the eroticism rides on. <em>Dub as bodily tempo. Bass as touch.</em> The lens is the meeting place of those decisions.</p>
+</div>
+
+<div class="script-note"><p><strong>From the script:</strong> Scenes 13 to 19, nature, pool, sex, the early erotic life of Granbois. Scene 17, the hammock evening, "the sky burns red." Scene 18, Antoinette licks the sweat from Rochester's chest "like drops of water from a leaf." Scene 28, Amelie does Antoinette's hair "pulling hard." Scene 34, Antoinette in Rochester's shirt with the sleeves dropping from her shoulders. Scene 38, Antoinette sees Rochester and Amelie framed together through the window. Scene 31, the dig and the mask. Scene 91, Rochester laces himself into the corset. Scene 96, "Master of None," the twerk sequence. Scene 83, the bedroom mirroring replayed from Antoinette's POV with the breath turning. The erotic current runs through all of them on different frequencies. Build each at its own register.</p></div>
+</div>
+</div>
+
+<!-- 12 POSSESSION -->
+<div class="section">
+<div class="section-header">
+<span class="section-number">12</span>
+<h2 class="section-title">Possession Through the Lens / <em>The Name, the Body, the Empire, the Apparatus</em></h2>
+<span class="section-sub">Twin pole with Freedom. The image either possesses or refuses to</span>
+</div>
+<div class="section-body">
+<p>Possession is one of the film's two poles. The other is Freedom. The tension between them is where almost every scene lives. The image's relationship to possession is its most important political register.</p>
+<p>Possession operates on three planes:</p>
+<p><strong>Material possession.</strong> Rochester legally possessing Antoinette through Coverture. Renaming her "Bertha." Owning the estate. The body. The name. Empire's possession of land and labour. The colonial archive as instrument of possession. <em>The image either participates in this possession or refuses it.</em> The composition that frames Antoinette as Rochester's object is participating. The composition that frames her as someone the lens cannot quite contain is refusing.</p>
+<p><strong>Spiritual possession.</strong> Vodou and Obeah possession as visitation, not theft. The Loa as a relationship with the ancestral world, not an invasion of it. <em>What the colonial framework calls madness or witchcraft is, on this register, a form of sacred contact.</em> The lens has to be able to register this kind of possession without pathologising it. The image of Christophine in spiritual authority is different in kind from the image of a person being "taken over." We are working in the first register.</p>
+<p><strong>Ancestral possession.</strong> Empire as a possessing force inhabiting Rochester. The structure that made him riding him in the way one might be ridden by a Loa one did not choose. His body reaches for liberation while his conscious mind is occupied. The image needs to register this. <em>Rochester is not simply a villain. He is a man inside a structure that has taken him.</em></p>
+<div class="provocation-box">
+<p class="box-label">The Camera as Possessed</p>
+<p>I want to name something that may sound abstract but I think belongs in our work. <strong>The image itself can become possessed.</strong> Not only the characters. The frame losing certainty. The cinematography infected by the environment. The visual system destabilising. The film language itself changing over the length of the film, not randomly, but because the world is affecting the apparatus.</p>
+<p>This aligns with the thermal logic, with THE MISSING, with the dub architecture of the sonic register, with Afro-Surrealism, with possession, with madness-as-access. <em>Sometimes the camera should behave as though the film it is in has gotten inside it.</em></p>
+</div>
+<p>Opacity returns as a tool here. <strong>Possession's inverse is opacity.</strong> Possession demands total legibility and control. Opacity refuses it. The lens that holds the right to opacity is the lens that refuses to participate in possession.</p>
+<div class="cross-pollination">
+<span class="cp-label">In conversation with Ola / Costume</span>
+<p>The most loaded objects of possession are also costume. Rochester laces himself into a corset in Scene 91. <strong>That corset is empire constricting the body of the man who carries it.</strong> The neckerchief Antoinette removes from Rochester's neck and ties around her own wrist transfers possession across bodies. Hilda stuffs the neckerchief in her mouth to stop herself laughing. The lens needs to know these objects are doing material possession work, not just dressing the actor.</p>
+</div>
+<div class="script-note"><p><strong>From the script:</strong> Scene 22, Rochester begins calling Antoinette "Bertha" for the first time, gently, almost playfully ("a good English name… Like… Bertha"). Scene 73, "Be reasonable Bertha" arrives as a cold instruction inside the drawing room reckoning, accompanied by the deep red flash. Scene 83, the full Bertha sequence in the bedroom plays through Rochester's POV and is then replayed entirely through Antoinette's, the naming sharpened in the second take. The camera's position in those moments is itself a political choice. <em>Does the lens take Rochester's side by framing her from his vantage, or does the lens refuse him by holding her from her own?</em> The doubled play in Scene 83 stages exactly this question. Build with care.</p></div>
+</div>
+</div>
+
+<!-- 13 FREEDOM -->
+<div class="section">
+<div class="section-header">
+<span class="section-number">13</span>
+<h2 class="section-title">Freedom Through the Lens / <em>THE MISSING AND Cosmic Archaeology</em></h2>
+<span class="section-sub">The unquantifiable, the irresistible burn, the flight home</span>
+</div>
+<div class="section-body">
+<p>Freedom in this film is held in tension with possession at every level of the image. Two paired frameworks anchor how I am thinking about it.</p>
+<p><strong>THE MISSING.</strong> Arthur Jafa's concept of what cannot be quantified because we do not know what was lost. Not absence as a measurable hole, but absence as an unmeasurable expanse. We do not know what we have lost because we do not know what we have lost. The Middle Passage. The languages that did not survive the crossing. The names. The relationships. The forms of knowledge that were destroyed before they could be written down. The image has to find a way to register this. <em>You can read more about THE MISSING in my film <a href="https://youtu.be/WqVq_QMH46E?si=KyHizT27xe-Aaft6" target="_blank" rel="noopener">Black to Techno (2019)</a>, where Errol and I worked extensively with the idea.</em></p>
+<p><strong>Cosmic Archaeology.</strong> A concept of my own, paired with THE MISSING. Always paired. Always with AND, not "partnered with." The work of finding fragments and using them to reconstruct what was deliberately unmapped. <em>Pan-human, pan-African fragment-as-code work.</em> The meeting point of past, current, and future knowledge in lived experience. The sense of knowing something never formally taught, the body arriving at a frequency before the mind has language for it. <em>Déjà vu as resonant pathway.</em> The code-breaking framing: finding the cipher between what was erased and what remains, using that cipher to decode what the dominant record insists was lost. The image is one of the places this code-breaking happens.</p>
+<p>THE MISSING is the unmeasurable expanse. Cosmic Archaeology is the practice of working in it. <strong>The cinematography of this film is in dialogue with both at all times.</strong></p>
+<p>Freedom culminates in the burn. The aim, after Toni Cade Bambara, is to make the revolution irresistible. <em>There is a deliciousness, an enjoyment, a chosen and savoured quality in Antoinette's act of burning Thornfield.</em> The image needs to honour that. The burn is not chaos. It is precision. Antoinette lowers her hand to the tablecloth with intention. The conqueror weeps. The patriline burns. Antoinette walks the staircase in crimson. The wall of fire stands behind her on the battlements. The image of liberation is exact. The choice was hers. The image is on her side now.</p>
+<p>Then she flies home. The Caribbean sea at the end is clear, dazzling, no sargassum. The orange-red moon. The flamboyant tree. The laugh. <strong>Antoinette is flying home.</strong> Not abstract freedom. Not death. Home.</p>
+<ul class="threads">
+<li><strong>Arthur Jafa on THE MISSING.</strong> The Jafa-Eshun lineage of thinking what cannot be measured. The visual question of how to register an unregistered absence.</li>
+<li><strong>Cosmic Archaeology</strong> as the image's practice of cipher-breaking. The frame that reaches across past, present, and future. The body that arrives at a knowing before the language.</li>
+<li><strong>The burn as composed image.</strong> The chromatic abstraction of the fire sequence (Section 08) is in service of this. Antoinette in red light. The patriline portraits burning. The conqueror weeping oil. The crimson staircase. The wall of fire.</li>
+<li><strong>The flight home.</strong> Antoinette airborne above a Caribbean sea that is clear, dazzling, with no sargassum. The orange-red moon. The flamboyant tree. The image we are working toward from the first frame.</li>
+</ul>
+<div class="script-note"><p><strong>From the script:</strong> Scenes 107 to 115 hold the entire arc of liberation. The walk through the attic with the candle and the rope burning free at Scene 109. The corridor of paintings and the conqueror weeping oil at Scene 110. The red tablecloth ignited at Scene 111. The crimson staircase at Scene 112. The wall of fire, the orange-red moon, and the second thermal disappearance at Scene 113. Antoinette in flight above the dazzling clear sea at Scene 114. <strong>And the new Scene 115</strong>, where the camera breathes with Antoinette as she moves through a Caribbean nature that holds the heart of the forest, the Coulibri garden, the pool at Granbois "all in one place and at one time," before discovering the flamboyant tree above her and laughing. <em>Every cinematographic decision across this stretch is in service of irresistibility. Hold the work with that weight.</em></p></div>
+</div>
+</div>
+
+<!-- 14 AFRO-SURREALISM AND AFROFUTURISM -->
+<div class="section">
+<div class="section-header">
+<span class="section-number">14</span>
+<h2 class="section-title">Afro-Surrealism AND Afrofuturism / <em>Twin Currents</em></h2>
+<span class="section-sub">Interior dream and forward-arriving form, named separately, held together</span>
+</div>
+<div class="section-body">
+<p>Two traditions run through the philosophical infrastructure of this film, and they belong in the cinematographic vocabulary. They are distinct. I want them named separately so they can be deployed separately, and held together so they can be deployed in concert.</p>
+<p><strong>Afro-Surrealism</strong> excavates the interior. The dream state. The irrational as a form of truth-telling. The image's argument is that the inside of a person, particularly a person whom the dominant frame has called mad, is a place of access to a deeper real. Afro-Surrealism connects directly to madness-as-access, to Antoinette's interior world, to the forest sequences, to the Atlantians, to the threshold states the film keeps moving through. The image works inward. It does not insist on legibility. It permits dream. References live in the work of Ted Joans, Jayne Cortez, Wangechi Mutu, Kara Walker.</p>
+<p><strong>Afrofuturism</strong> looks forward and outward. The achronological collapse of time. The ancestor reaching into the future. The image arriving from a tomorrow that contains the past inside it. Afrofuturism connects to Drexciya and the Atlantians, to Kodwo Eshun's writing, to Sun Ra, to Underground Resistance, to the temporal collapse of the archive sequences. The image works through time. It does not behave chronologically. It permits memory and forecast to occupy the same frame.</p>
+<p><strong>Vusamazulu Credo Mutwa</strong>, the South African Zulu sanusi, storyteller, and keeper of indigenous African cosmological knowledge, sits at the intersection of these two currents and at the intersection of Cosmic Archaeology and the ancestral register. His written works, particularly <em>Indaba My Children</em> and <em>Africa Is My Witness</em>, are vast repositories of pan-African cosmological thinking that colonial modernity worked systematically to erase or ridicule. One of the most radical and underread thinkers for this project. The image should know his work is in its bedrock.</p>
+<p>For cinematography, these are not theoretical add-ons. They are operative grammars. The Atlantians are an Afro-Surrealist and Afrofuturist visual event simultaneously: blue-black painted bodies on the ocean floor, ancestral memory and forward-arriving form at once. <em>Past, present, and future inside one body.</em> The forest sequences are Afro-Surrealist territory: dream, interior, threshold. The archive intercuts are Afrofuturist territory: time collapsing, the ancestor speaking forward.</p>
+<div class="cross-pollination">
+<span class="cp-label">In conversation with Ola / Costume and Evi / Hair and Make-up</span>
+<p>The Atlantians are a three-department cinematographic problem. <strong>Their bodies are painted, not clothed.</strong> Ola is confirming and framing the absence of cloth. Evi is mixing and applying the blue-black paint, and the paint must read as the deep ocean made flesh, not as a stylised blue. <em>The cinematography is responsible for how the paint sits on different bodies under different lights, and how the Atlantians read against the heavy clothing of every other costume in the film as a deliberate and charged contrast.</em> Plan camera tests with the paint on the actual bodies, in the actual water, with the actual lights, early in prep.</p>
+</div>
+<div class="script-note"><p><strong>From the script:</strong> The Atlantians appear in the underwater Sargasso sequences and reappear at intervals throughout. Scene 97, the Arawakan ancestor speaks against the black screen. The forest sequences in Scenes 31, 32, 33 and 76. The achronological collapse in Scenes 109 to 111 where the burning Thornfield archive enters the present tense. <em>Each is one of these two currents speaking.</em></p></div>
+</div>
+</div>
+
+<!-- 15 ZOMBI TRIBUTARY -->
+<div class="section">
+<div class="section-header">
+<span class="section-number">15</span>
+<h2 class="section-title">A Tributary / <em>Zombi, Zonbi, Mort-vivant</em></h2>
+<span class="section-sub">A line of thought entering from a separate, forthcoming document</span>
+</div>
+<div class="section-body">
+<p>This section is a tributary, not a full section. <strong>I am developing a separate Tributaries document</strong> that will expand on this material in full. I am naming it here because the cinematography of the film cannot fully prepare itself without knowing this current is running through the work.</p>
+<p>The Haitian / Francophone Caribbean figure of the <strong>zombi</strong> (sometimes spelled <em>zonbi</em>, and known in French as the <strong>mort-vivant</strong>, the living dead) is not the Hollywood "zombie." We use <em>zombi</em>, <em>zonbi</em>, or <em>mort-vivant</em> where the context is Haitian or Francophone Caribbean, to distinguish from the Hollywood register entirely. The zombi is a figure of <strong>suspended sovereignty</strong>. A body alive but dispossessed. A life separated from will, memory, name, freedom, or social recognition. Antoinette's line in the script, <em>"there are two deaths,"</em> already places the story inside the threshold the zombi occupies. Antoinette, Annette, and (differently) Rochester all carry zombi states at moments. The flesh moves. The will has been separated from it.</p>
+<p>For cinematography, this is a visual problem before it is a performance one. <em>How does the image register a body that is no longer fully in possession of itself?</em> Not melodrama. Not horror clichés. Something quieter and more precise. The body that moves but does not inhabit its movement. The eye that opens but does not look. The hand that performs an action it does not choose. The image has to find ways of holding this state without sensationalising it.</p>
+<ul class="threads">
+<li><strong>Zora Neale Hurston, <em>Tell My Horse: Voodoo and Life in Haiti and Jamaica</em></strong> (1938), Hurston's account from her 1930s fieldwork.</li>
+<li><strong>Alfred Métraux, <em>Voodoo in Haiti</em></strong>, especially the passages on death, possession, ritual, and zombi belief.</li>
+<li><strong>Wade Davis, <em>The Serpent and the Rainbow</em></strong>, used critically rather than uncritically.</li>
+<li><strong>Hans W. Ackermann and Jeanine Gauthier, "The Ways and Nature of the Zombi"</strong> for typologies and scholarly framing.</li>
+<li><strong>Kette Thomas, "Haitian Zombie, Myth, and Modern Identity"</strong> for the zombi as subjectivity, identity, and postcolonial figure.</li>
+</ul>
+<div class="tributary-box">
+<p class="box-label">A Note on the Tributaries Document</p>
+<p>The full expansion of this line, alongside other adjacent tributaries (Black archives via Dorothy Berry, Black technopoetics via Louis Chude-Sokei, nagual and tonal frameworks, Jeremy Narby's cosmic serpent, Cuban women and revolution via Humberto Solás's <em>Lucía</em>, Black radical self-determination via Harry Haywood, esoteric Black sound via Divine Styler), lives in the forthcoming <em>Tributaries</em> document. It will arrive separately and should be read alongside this bedrock. <strong>None of these currents replace the existing framework. They feed it.</strong></p>
+</div>
+<div class="script-note"><p><strong>From the script:</strong> Antoinette's "there are two deaths." Scenes 101 to 108 in the attic, where the body is rendered increasingly dispossessed before the moment of reclamation in Scene 109. The script does not name these as zombi states. The cinematography can read them as such.</p></div>
+</div>
+</div>
+
+<!-- 16 ARCHIVE AS HAUNTING -->
+<div class="section">
+<div class="section-header">
+<span class="section-number">16</span>
+<h2 class="section-title">Archive as Haunting, Not Insert / <em>Another Register of the Film</em></h2>
+<span class="section-sub">Bleed-through, intrusion, ancestral interruption</span>
+</div>
+<div class="section-body">
+<p>The archive sequences in this film are not explanatory inserts. They are not historical footnotes. They are not political citations laid alongside the narrative. <strong>The archive is not outside the film. The archive is another register of the film.</strong></p>
+<p>The cinematographic principle: archival material arrives as <em>intrusion</em>, <em>bleed-through</em>, <em>haunting</em>, <em>temporal collapse</em>, <em>ancestral interruption</em>. The film's chronology is achronological. The archive is one of its tenses, not a parenthesis from another time.</p>
+<p>Most importantly, the burning of Thornfield from Scene 109 onward is the moment the archive becomes literal in the image. <em>Real archival material begins surfacing inside the frame</em> while Antoinette is still walking the perimeter of the attic, before she has reached the corridor or the dining room. <strong>FLASH OF ARCHIVE FOOTAGE</strong> is a recurring marker the script uses inside Scene 109 itself: Tacky's Rebellion, the image of Ibos landing, an iconic painting of a political prisoner; then a portrait of Charlotte Brontë, the cover of <em>Jane Eyre</em>, a living breathing Jane Eyre dressed exactly like The Miller's Daughter painting from Antoinette's childhood, her eyes moving; then Nanny Maroon, a map of the Windward Islands, Judith slaying Holofernes, the Sargasso Sea, Jean Rhys, a map of Jamaica, a Bank of England note; then Double Consciousness W.E.B. Du Bois, Drexciya, images of rebellion across cultures (Haitian Revolution, French Revolution, Viet Cong), Patrice Lumumba, 2Pac on MTV in 1994. <strong>The revolution being made irresistible includes the literal incineration of the paper architecture of empire, and the surfacing of every counter-archive empire tried to bury.</strong> By the time Antoinette reaches the corridor in Scene 110 and the dining room in Scene 111, the archive is no longer outside the room. It is in the room with her, riding the same fire.</p>
+<ul class="threads">
+<li><strong>The colonial archive as raw material.</strong> Property deeds, slave inventories, plantation account books, ship manifests, indentures, court records, newspaper accounts of rebellions, advertisements for runaways, missionary correspondence, natural history survey plates. The image research includes identifying which documents will appear inside the burn.</li>
+<li><strong>Photographic archives of the Caribbean.</strong> The Adolphe Duperly studio. Late 19th and early 20th century material. Daguerreotypes. Approached with Tina Campt's methodology of "listening to images" as one voice in the constellation, not the centre.</li>
+<li><strong>Dorothy Berry on the Black archive.</strong> <em>The House Archives Built and Other Thoughts on Black Archival Possibilities.</em> Archives not simply as storage, but as unfinished sites of imagination, recovery, and future-making. Institutional memory versus inherited memory. The archive as house, as architecture, as structure. <em>Useful for this film because we are already thinking through houses, attics, plantation ruins, burning archives, and what survives materially, spiritually, and ancestrally.</em></li>
+<li><strong>The archive as ghost technology.</strong> The image holds the document the way a haunted house holds a former occupant. The archive does not explain. It haunts.</li>
+<li><strong>Black-and-white</strong> as the archival register that occasionally crosses into the live image. The boundary between the past and the present blurs at the level of tonal grade.</li>
+</ul>
+<div class="cross-pollination">
+<span class="cp-label">In conversation with Nora / Production Design</span>
+<p>The literal archive that burns in the Thornfield sequence is a production design and cinematography decision in lockstep. <strong>Which documents are in the house. How they have been stored. How they are made to be readable to the camera as they begin to burn. How fire takes paper and ink and how the lens reads that taking.</strong> Test with the actual documents under the actual practical fire effect early in prep.</p>
+</div>
+<div class="script-note"><p><strong>From the script:</strong> Scene 109 onward, Antoinette walks the perimeter of the attic with the candle, burns the rope on her wrists free, and the archive begins to surface in flashes alongside her. By Scenes 110 and 111 the archive and the live image are interleaved continuously. The script invites us to step outside the contained narrative and lunge ourselves into her taking of freedom in that moment. The archive is part of how the cinematography honours that lunge.</p></div>
+</div>
+</div>
+
+<!-- 17 WEATHER -->
+<div class="section">
+<div class="section-header">
+<span class="section-number">17</span>
+<h2 class="section-title">Weather as Dramaturgical Force / <em>The Sky as Co-Author</em></h2>
+<span class="section-sub">Rain before eruption. Humidity before confrontation. Wind before liberation</span>
+</div>
+<div class="section-body">
+<p>Weather in this film is not background. <strong>Weather is dramaturgy.</strong> It changes psychology, rhythm, power, intimacy, visibility, silence. The cinematographer's relationship to weather has to be almost musical. We do not wait for weather. We compose with it.</p>
+<p>Rain before eruption. Humidity before confrontation. Still air before psychic fracture. <em>Wind before liberation.</em> These are not coincidences in the script. They are the script's argument that the sky is a character. The image's job is to honour that.</p>
+<ul class="threads">
+<li><strong>Rain.</strong> The arrival sequence at Massacre village in Scene 5. The rain on Rochester's law books in the forest. The rain after the Coulibri fire. Rain that registers different things on different bodies. <em>The same downpour can be a baptism or a humiliation depending on whose body is in it.</em></li>
+<li><strong>Humidity.</strong> The thick air of Granbois. Daniel's sealed-heat room. The air around an unsaid thing. <em>The image of humidity is in the surface of skin, the haze of distance, the way clothes hang heavier than they should.</em></li>
+<li><strong>Still air.</strong> The moment before a confrontation breaks. The room before someone says the thing. The absence of wind as a presence in itself. The lens can register stillness as something pressing.</li>
+<li><strong>Wind.</strong> Annette's hair on the veranda. The wind in the moths around the candle. The wind through the attic window once it is unsealed. <em>The wind on the Thornfield battlements that lifts Antoinette's hair behind her and is part of how she flies home.</em> Wind as liberation's weather.</li>
+<li><strong>The sun.</strong> The Caribbean sun as relentless, unyielding, the source that does not let up. The English sun as weak, low, drained. The same star, two different felt presences. The image has to make the difference legible.</li>
+<li><strong>Cloud.</strong> The Caribbean sky's vocabulary of cloud. The fast-moving systems. The shadow of a single cloud crossing a hillside. <em>The forest read against the changes in cloud overhead.</em></li>
+</ul>
+<div class="script-note"><p><strong>From the script:</strong> Scene 5, the rain at the Massacre village. The Coulibri fire arrives inside the reckoning at Scenes 61 to 71, the sky carried in by the telling rather than by chronology. Scene 113, the wind on the battlements. Track the weather in the script the way you would track a character.</p></div>
+</div>
+</div>
+
+<!-- 18 TIME AS TEXTURE -->
+<div class="section">
+<div class="section-header">
+<span class="section-number">18</span>
+<h2 class="section-title">Time as Texture / <em>The Felt Temperature of an Image</em></h2>
+<span class="section-sub">Some images ancient. Some futuristic. Some already lost</span>
+</div>
+<div class="section-body">
+<p>We have spoken about achronology as a structural principle. I want us also to think about <strong>time as a texture</strong> in the image itself, not just as a structural choice in the cut. Time is something the cinematography can <em>feel</em>, independent of the plot.</p>
+<p>Some images should feel <em>ancient</em>. Older than the period the film is set in. The forest sequences. The Arawakan ancestor. The Atlantians. The image as something the camera arrived at after a long walk through history.</p>
+<p>Some images should feel <em>futuristic</em>. Newer than the moment they depict. The thermal sequences. The achronological dancehall in the forest. Antoinette's flight at the end. The image as something arriving from a tomorrow we cannot quite name.</p>
+<p>Some images should feel <em>suspended</em>. Time held. Underwater. The pool. The pause before Rochester pulls the sheet over Antoinette's face in Scene 77. The image as a moment refusing to move forward.</p>
+<p>Some images should feel <em>remembered</em>. The flashbacks, but not only the flashbacks. The image with the patina of being recalled.</p>
+<p>Some images should feel <em>already lost</em>. The ones we know will not return. Annette before the fire. Coulibri before its destruction. The mother of Tia before the stoning. The image at the moment of its own elegy.</p>
+<p>The texture of time is produced by specific choices. Frame rate. Shutter angle. Lens character. Grain. Colour grade. Movement. Duration. None of these names time, but each of them gives the image a different temperature on the temporal scale. <em>The cinematographer is a kind of timekeeper. The image is a kind of clock.</em></p>
+<p>The deepest example of this work in the film is the reckoning sequence (Scenes 42 to 71). It is the place where every one of these temporal textures lives in close range of every other one. The garden moments at Coulibri feel both <em>remembered</em> and <em>already lost</em>. The intrusive flashes feel <em>suspended</em>, almost atemporal, the image arrested in the middle of its own motion. The chapter title <em>"there is always the other side"</em> arrives as a piece of language that feels <em>futuristic</em>, dropped in from a tomorrow that has decided how to read this story. The portrait whose eyes begin to move feels <em>ancient</em>, an inheritance painted before the moment of the film and outliving it. <strong>And every one of these returns to the dining room where Antoinette and Rochester are facing each other across a candle, in the present tense, the most ordinary register of all. Time as texture is not abstract here. It is the architecture of how the reckoning is built.</strong></p>
+<div class="cross-pollination">
+<span class="cp-label">In conversation with Errol / Sonics</span>
+<p>This is directly aligned with the sonic architecture Errol is building. Dub as an architecture of time. The sample as a moment from elsewhere arriving in the present. The dropout, the delay, the echo. <em>The image and the sound are operating on the same temporal philosophy.</em> Coordinate frame-rate and shutter decisions with the sound design's pacing logic early.</p>
+</div>
+</div>
+</div>
+
+<!-- 19 RESIDUE -->
+<div class="section">
+<div class="section-header">
+<span class="section-number">19</span>
+<h2 class="section-title">Residue / <em>What the Frame Holds After the Body Has Left It</em></h2>
+<span class="section-sub">The dent, the lingering light, the room that remembers</span>
+</div>
+<div class="section-body">
+<p>Residue is one of the most important cinematographic principles for this film. <strong>The frame that holds what was just there.</strong> The dent of a body on a bed. The indent in the hammock after Antoinette has risen. The water in the pool moving after the swimmer has surfaced. The cigarette still burning in the ashtray. The light that lingers in a room after the candle has been moved.</p>
+<p>Residue operates on three registers, like everything else in this film.</p>
+<ul class="threads">
+<li><strong>Material residue.</strong> The physical mark of presence. The footprint, the indent, the wet ring on the table, the smudge on the glass, the kicked dust. The image of the world a moment after it has been touched.</li>
+<li><strong>Spiritual residue.</strong> The atmosphere of a room after the act. The mound in Daniel's corner (the Obeah residue: black earth, dead skin, feathers). <em>The room itself altered by what happened in it.</em> The lens has to be able to read this. Some rooms are quieter after a thing than others. Some rooms accumulate.</li>
+<li><strong>Ancestral residue.</strong> What the land remembers. What the great house carries. What the colonial archive contains. The image of place as a vessel for time. <em>The Caribbean landscape is dense with this. The English landscape carries a different version of it.</em></li>
+</ul>
+<p>Cinematographically, residue often means <strong>holding the shot past the moment the action ends</strong>. The camera does not cut when the actor leaves. The room continues. The light continues. The world continues. <em>The shot earns the right to its own existence by staying after the body has gone.</em></p>
+<div class="cross-pollination">
+<span class="cp-label">In conversation with Nora / Production Design</span>
+<p>Residue is partly a design problem and partly a lens problem. <strong>Nora is dressing the rooms for what they hold even before the actor enters them. The lens is registering what they hold after the actor leaves.</strong> Christophine's kitchen knows things the dining room never will, and the lens has to be ready to register that knowledge in the empty room as much as in the full one.</p>
+</div>
+<div class="script-note"><p><strong>From the script:</strong> Scene 37, the mound of black earth, dead skin, and feathers in Daniel's corner. Residue as Obeah's physical accumulation in the corner of a room. The lens has to read this not as set dressing but as a sacred remnant that the room is keeping.</p></div>
+</div>
+</div>
+
+<!-- 20 MATERIAL WORLD -->
+<div class="section">
+<div class="section-header">
+<span class="section-number">20</span>
+<h2 class="section-title">The Material World Through the Lens / <em>Objects, Ephemera, the Things the Camera Holds</em></h2>
+<span class="section-sub">A short list of objects doing real work in the image</span>
+</div>
+<div class="section-body">
+<p>The script is precise and obsessive about objects. Each of these is doing work the camera needs to honour. They are not props. They are participants. A short list to keep close to hand as we plan.</p>
+<ul class="threads">
+<li><strong>The conqueror painting (Scene 110).</strong> Antoinette stops in front of a painting in the corridor of paintings: a conqueror on horseback holding the British flag. She stares unflinchingly, then deliberately knocks a candle back toward the portrait. <em>As the flames take the canvas, the camera goes close on the conqueror's face. The oil paint of the eyes melts and runs down the face, giving the illusion that the conqueror is crying as he burns.</em> A practical effect that the cinematography must honour. Coordination with effects and a specialist painter. The painting is a hero prop, a character in the beat.</li>
+<li><strong>The patriline portraits (Scene 111).</strong> Old Mr Rochester, his father, his father before him. Three generations of English landowners. The image of inheritance burning. Light them as witnesses, not as decoration.</li>
+<li><strong>The two red tablecloths (Scenes 37 and 111).</strong> Daniel's blood-red tablecloth in his home. Antoinette's red tablecloth at Thornfield. <em>One red answers another across continents.</em> The lens reads each.</li>
+<li><strong>The keys at Grace's waist (Scenes 105 and 109).</strong> Varied in size, cast iron, proudly clunky. The architectural confidence of imperial possession wanting its keys to be unmistakable. The keys announce themselves when she walks. The image registers the sound of them as much as the look.</li>
+<li><strong>The neckerchief.</strong> Antoinette removes it from Rochester's neck in Scene 6 and ties it around her own wrist. Track this object through the film. Hilda stuffs it into her mouth to stop herself laughing. The object that transfers across bodies, that carries possession with it.</li>
+<li><strong>The corset Rochester laces himself into (Scene 91).</strong> Empire's restraint of its own agent. Linen and bone. The camera reads breath in and against it.</li>
+<li><strong>The mortar in Christophine's kitchen.</strong> African form carried across the crossing. Heavy wood, tall pestle. The drum of the kitchen.</li>
+<li><strong>The gold earrings on Christophine's lobes.</strong> Akan goldsmithing inheritance, gold worked by hand, carried across the Middle Passage as one of the few forms of wealth that could be hidden, melted, reshaped, kept. The lens reads them as both ornament and weight.</li>
+<li><strong>The candle and candle holder (Scene 109).</strong> The sole source of light in the attic transformation. Designed to be carried, to throw pools, to fail to reach the walls. The most important practical light source in the film.</li>
+<li><strong>The cuckoo clock (Scene 96).</strong> The mechanical cock that crows. Colonial domestic kitsch as comedy, foreshadowing, horror, and Bertha's husband-bird at once. The camera reads it on multiple frequencies.</li>
+<li><strong>The mound of black earth, dead skin, and feathers in Daniel's corner (Scene 37).</strong> Obeah residue. Sacred remnant. Not dressing.</li>
+<li><strong>The portrait of Annette (Scene 8) and the portrait of The Miller's Daughter that appears as an intrusive flash inside the reckoning at Scene 43.</strong> "The Creole imitation of the English lady of the manor." Painting as colonial technology of legitimation. The eyes of the girl in The Miller's Daughter begin to move as if to look at us. The lens reads what each portrait is performing.</li>
+</ul>
+<div class="cross-pollination">
+<span class="cp-label">In conversation with Nora / Production Design and Ola / Costume</span>
+<p>Each of these objects has been or is being designed in detail with the design and costume departments. <strong>The cinematography conversation about them happens early, alongside the design conversation, so that the lens choice and the lighting choice for each object is in dialogue with how it has been made.</strong> A hero object that has been built with care can still die in the frame if the lens decision around it has not been thought through. Bring yourself into these conversations during prep.</p>
+</div>
+</div>
+</div>
+
+<!-- 21 MISE EN SCENE -->
+<div class="section">
+<div class="section-header">
+<span class="section-number">21</span>
+<h2 class="section-title">Mise en scène / <em>The Composed Argument of the Whole</em></h2>
+<span class="section-sub">The integrated frame. The meeting place of every department</span>
+</div>
+<div class="section-body">
+<p>I want to name this directly because it is how I think and it shapes everything we do. <strong>Mise en scène is not the arrangement of elements in a frame. It is the construction of a saturated material world in which every element is participating in the argument of the scene.</strong> Production design, costume, hair and make-up, lighting, blocking, sound, performance, when these are working together in the way I want them to work, the frame is doing more than recording. It is composing a world.</p>
+<p>This means our prep conversations need to be cross-departmental and continuous. The relationship between what is built, dressed, worn, made-up, lit, blocked, and recorded is too important to be sequential. <em>The same room, lit two different ways, can be two different rooms. The same wall, painted one shade off, can refuse the light we want. The same body, dressed slightly heavier than the heat permits, can change the actor's gait, which changes the framing, which changes the cut.</em> Everything is in everything.</p>
+<p>The cinematography sits inside this composition. <strong>Not above it and not under it.</strong> The image is the meeting place where every department's work either harmonises or argues. The camera operator and the director of photography are inside the same room as the production designer and the costume designer and the hair and make-up designer and the sound supervisor, and the work is happening on the same plane.</p>
+<div class="cross-pollination">
+<span class="cp-label">In conversation with Nora, Ola, Evi, Sarah, the AD, and the script supervisor</span>
+<p>The creative quartet at the camera is myself, the cinematographer, the script supervisor, and the AD. Around that quartet, the design departments are in continuous conversation with the lens. <strong>I would like prep to be a series of cross-departmental sit-downs as much as it is a series of single-department meetings.</strong> Bring yourself into them. The image of this film is going to be made in the rooms where four or five departments are talking at once, not in any single department's room alone.</p>
+</div>
+</div>
+</div>
+
+<!-- 22 A WIDER CONSTELLATION -->
+<div class="section">
+<div class="section-header">
+<span class="section-number">22</span>
+<h2 class="section-title">A Wider Constellation / <em>References, Provocations, Companions</em></h2>
+<span class="section-sub">Not a list. A field to walk through</span>
+</div>
+<div class="section-body">
+<p>What follows is a constellation of references for the image of this film. I want it to behave as provocation, not prescription. Pull what is useful. Argue with what is not. Bring back things that are not here and should be.</p>
+<p>I have been deliberate about pulling widely, especially from cinema and image traditions that are not commonly grouped with this material. The instinct is that the most interesting cinematographic dialogue happens at the unlikely meeting points. Cuban cinema's relationship to revolution. African cinema's relationship to land and language. Asian cinema's relationship to interior space. Latin American cinema's relationship to memory and oligarchy. Indigenous cinema's relationship to the seen and the sacred. European cinema's relationship to colour and duration. MENA cinema's relationship to occupation and exile. Each tradition has something to say to this film.</p>
+<p>The closer-to-home references, the Black moving-image lineage in particular, are also present. They are part of the wider constellation rather than the central organising lineage. <em>The aim is breadth.</em></p>
+
+<ul class="threads">
+<li><strong>Cuban cinema.</strong> Tomás Gutiérrez Alea (<em>Memorias del Subdesarrollo</em>). Sara Gómez (<em>De Cierta Manera</em>). Humberto Solás (<em>Lucía</em>). Cuban cinema's argument with revolution, gender, race, and historical consciousness.</li>
+<li><strong>African cinema.</strong> Djibril Diop Mambéty (<em>Touki Bouki</em>). Ousmane Sembène. Med Hondo. Sarah Maldoror (<em>Sambizanga</em>). Souleymane Cissé (<em>Yeelen</em>). Haile Gerima. Land, language, the camera as decolonial instrument.</li>
+<li><strong>Asian cinema.</strong> Akira Kurosawa, especially <em>Rashomon</em>, which sits very close to the cinematographic architecture of two scenes in this film: the doubled-perspective replay in Scene 83, where the bedroom mirroring between Antoinette and Rochester is replayed in full from Antoinette's POV after first playing from Rochester's, and the Tryptic at Scenes 93/94/95, where Daniel, Baptiste, and Christophine are re-seen on their own dignified terms after Rochester's hostile framing of them earlier. Same material, two truths, neither one a correction of the other. Kim Ki-young. Hiroshi Teshigahara (<em>Woman in the Dunes</em>). Shōhei Imamura. Bodies in landscape, interiority, eros and decay.</li>
+<li><strong>Latin American cinema.</strong> Glauber Rocha and Cinema Novo. Jorge Sanjinés. Patricio Guzmán. Lucrecia Martel. Lisandro Alonso. Memory, geography, the politics of duration.</li>
+<li><strong>Indigenous cinema.</strong> Merata Mita (Māori). Zacharias Kunuk (Inuit, <em>Atanarjuat</em>). Land as ancestor. The image that does not flatten cosmology.</li>
+<li><strong>European cinema.</strong> Claire Denis (especially <em>Beau Travail</em> and <em>Chocolat</em>, directly relevant here). Chantal Akerman. Pedro Costa. Miguel Gomes (<em>Tabu</em>). Colour, duration, the haunted frame.</li>
+<li><strong>MENA cinema.</strong> Youssef Chahine. Nacer Khemir. Elia Suleiman. Kamal Aljafari. Occupation, exile, the camera's relationship to dispossession.</li>
+<li><strong>The forest.</strong> Apichatpong Weerasethakul. Trees, light, time, ghost.</li>
+<li><strong>Duration and interiority.</strong> Andrei Tarkovsky. Terrence Malick. The camera as a vessel for slow attention.</li>
+<li><strong>The frame as psychological architecture.</strong> Alfred Hitchcock.</li>
+<li><strong>The face as landscape.</strong> Ingmar Bergman.</li>
+<li><strong>The Vodou footage.</strong> Maya Deren's Haiti material specifically. <em>Divine Horsemen.</em> A primary visual reference for the spiritual register of this film, particularly possession sequences.</li>
+</ul>
+
+<div class="provocation-box">
+<p class="box-label">Photography</p>
+<p><strong>Roy DeCarava</strong> as a central image-memory of this film. The depth of his blacks. The way light enters dark space and articulates without flattening. <em>The Sweet Flypaper of Life</em>, his collaboration with Langston Hughes. The Kamoinge Workshop. Seydou Keïta. Malick Sidibé. Sory Sanlé. Zanele Muholi. The image archive of Black interiority that does not need to translate itself to be legible. Spend time with these before we begin.</p>
+</div>
+
+<div class="provocation-box">
+<p class="box-label">Painting</p>
+<p>Francisco Goya, particularly the late black paintings. The image at the limit of representation, where the picture is no longer trying to be reassuring. Caravaggio, light as moral architecture. <em>Where the light falls is where the question is being asked.</em> Kerry James Marshall, the Black figure painted into the canon with full chromatic and historical weight. Lynette Yiadom-Boakye, the figure who is not asking for the viewer's permission.</p>
+</div>
+
+<p>The most useful image you will find for this film is probably one that does not appear in any of the names above. <strong>Bring it.</strong></p>
+</div>
+</div>
+
+<!-- 23 CAMERA AS LISTENER -->
+<div class="section">
+<div class="section-header">
+<span class="section-number">23</span>
+<h2 class="section-title">The Camera as Listener / <em>A Closing Chord</em></h2>
+<span class="section-sub">The lens that does not only watch</span>
+</div>
+<div class="section-body">
+<p>I want to end with this because it is the aspiration that sits underneath everything else in the document. <strong>The camera in this film should sometimes feel like it is listening.</strong> Not only watching. <em>Listening.</em></p>
+<p>Listening to bodies. Listening to environments. Listening to ancestors. Listening to silence. Listening to residue. Listening to frequencies. Listening to heat. Listening to memory.</p>
+<p>This is rare to articulate in cinematographic language. The visual arts have a long history of describing the eye and a shorter history of admitting that the eye is also, sometimes, an ear. Tina Campt's practice of "listening to images" is one place this has been named, but it goes further. <em>The camera that listens is the camera that knows when to wait, when to hold, when to lower itself, when not to take.</em></p>
+<p>The film's deepest aspirations live in this register. The forest listening. Christophine's kitchen listening. The river at the linen-washing listening to the song the women are leading and the water drumming under it. The attic, in Scene 109, becoming a room that listens rather than a room that contains. <em>The lens at its most attentive is doing the same work the bass does in the sonic register: holding the field, accompanying, not insisting.</em></p>
+<p>If the cinematography of this film does its work well, an audience will sometimes feel as though the image has heard them.</p>
+<div class="script-note"><p><strong>From the script:</strong> Scene 39, the women washing white linen in the river, Christophine leading the work song, the rhythmic sound of water drumming building as Antoinette approaches. The river is a percussion instrument. The image is in audible relationship with it. <em>This is the listening camera at its most generous.</em></p></div>
+</div>
+</div>
+
+<div class="closing">
+<p>This document is the bedrock. It is not the film. The film will be made in the rooms we are in together, in tests and walk-throughs and on set, in the long conversations that radiate out from these pages and back into them. <strong>I am offering this to you as a starting place, not a finished argument.</strong> Read it. Push against it. Contradict it. Find what is missing. Bring it back.</p>
+<p>The image we are building is in conversation with everything that has been thought and made about how to look at Black bodies, Caribbean landscapes, women who have been called mad, men who have been undone by what they tried to dominate, fires that mean liberation, and a flight home above a clear sea. <em>The film opens on fire and ends on a laugh.</em> Antoinette flies home. Everything we do is, in some small way, in service of that homecoming.</p>
+<p>The aim, after Toni Cade Bambara, is <em>to make the revolution irresistible</em>. I want the image of this film to be irresistible too. Not because it is beautiful, though it should be. Because it is honest, ethical, alive, awake, capable of tenderness, capable of refusal, capable of listening, capable of holding the world it depicts on the terms the world insists on rather than the terms the inheritance of cinematography has assumed.</p>
+<p><strong>Welcome in.</strong></p>
+
+<div class="sign">
+<p class="name">JENN NKIRU</p>
+<p class="date">Tuesday 2nd June 2026</p>
+</div>
+</div>
+
+<div class="companion">
+<p class="box-label">Companion Documents</p>
+<p>This document sits alongside a family of bedrock documents and research briefs being built across departments. Each speaks to the others. Read them as a constellation.</p>
+<ul>
+<li><strong>Darol Olu Kae</strong> &nbsp;/&nbsp; Visual Research Brief &nbsp;/&nbsp; <a href="https://gztwzwf97v-ui.github.io/wide-sargasso-sea_visualresearchbrief/" target="_blank" rel="noopener">live</a></li>
+<li><strong>Errol</strong> &nbsp;/&nbsp; Sonic Research Brief / Touching Bass &nbsp;/&nbsp; <a href="https://gztwzwf97v-ui.github.io/wide-sargasso-sea_sonicresearchbrief-/" target="_blank" rel="noopener">live</a></li>
+<li><strong>Nora Mendis</strong> &nbsp;/&nbsp; Production Design BEDROCK &nbsp;/&nbsp; <a href="https://gztwzwf97v-ui.github.io/wide-sargasso-sea_productiondesignbrief/" target="_blank" rel="noopener">live</a></li>
+<li><strong>Ola Staszko</strong> &nbsp;/&nbsp; Costume BEDROCK &nbsp;/&nbsp; <a href="https://gztwzwf97v-ui.github.io/wide-sargasso-sea_costumedesignbriefeng/?v=5" target="_blank" rel="noopener">live</a></li>
+<li><strong>Evi</strong> &nbsp;/&nbsp; Hair and Make-up BEDROCK &nbsp;/&nbsp; <a href="https://gztwzwf97v-ui.github.io/wide-sargasso-sea_HMUAbrief-ENG/" target="_blank" rel="noopener">live</a></li>
+<li><strong>Sarah</strong> &nbsp;/&nbsp; Music Supervision BEDROCK &nbsp;/&nbsp; <a href="https://gztwzwf97v-ui.github.io/wide-sargasso-sea_music-supervision-brief/" target="_blank" rel="noopener">live</a></li>
+<li><strong>Tributaries</strong> &nbsp;/&nbsp; A separate document expanding zombi, technopoetics, Black archives, and adjacent currents &nbsp;/&nbsp; forthcoming</li>
+</ul>
+</div>
+
+</div>
+</body>
+</html>
